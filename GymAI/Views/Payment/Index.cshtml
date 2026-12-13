@@ -1,0 +1,36 @@
+@model IEnumerable<GymAI.Models.Payment>
+@{
+    ViewData["Title"] = "Danh sách thanh toán";
+    var total = Model?.Sum(x => x.Amount) ?? 0m;
+    var count = Model?.Count() ?? 0;
+}
+<div class="container-fluid py-3">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div>
+            <div class="text-uppercase small fw-bold mb-2" style="color:#ff9a53;letter-spacing:1.4px">TÀI CHÍNH</div>
+            <h2 class="fw-bold mb-1"><i class="fa-solid fa-wallet me-2" style="color:#ff7a1a"></i>Quản lý thanh toán</h2>
+            <p class="text-white-50 mb-0">Theo dõi giao dịch và khoản thu từ hội viên.</p>
+        </div>
+        <a asp-action="Create" class="btn btn-primary"><i class="fa-solid fa-plus me-2"></i>Tạo thanh toán</a>
+    </div>
+    <div class="row g-3 mb-4">
+        <div class="col-md-6"><div class="card p-3 h-100"><div class="text-white-50 small">TỔNG GIAO DỊCH</div><div class="fs-2 fw-bold mt-1">@count</div><div class="small text-white-50">Giao dịch trong danh sách</div></div></div>
+        <div class="col-md-6"><div class="card p-3 h-100"><div class="text-white-50 small">TỔNG GIÁ TRỊ</div><div class="fs-2 fw-bold mt-1" style="color:#ff9a53">@total.ToString("N0") ₫</div><div class="small text-white-50">Tổng số tiền đã ghi nhận</div></div></div>
+    </div>
+    <div class="card p-3 p-lg-4">
+        <div class="d-flex align-items-center justify-content-between mb-3"><h5 class="fw-bold mb-0">Lịch sử giao dịch</h5><span class="badge" style="background:#2a2d34;color:#c8cbd2">@count giao dịch</span></div>
+        <div class="table-responsive"><table class="table table-hover align-middle mb-0">
+            <thead><tr><th>Hội viên</th><th>Số tiền</th><th>Ngày thanh toán</th><th>Phương thức</th><th>Nội dung</th></tr></thead>
+            <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model.OrderByDescending(x => x.PaymentDate))
+                {
+                    <tr><td class="fw-semibold">@(item.Member?.FullName ?? "Chưa xác định")</td><td class="fw-bold" style="color:#ffad70">@item.Amount.ToString("N0") ₫</td><td>@item.PaymentDate.ToString("dd/MM/yyyy HH:mm")</td><td><span class="badge" style="background:#292c33;color:#ddd">@(item.Method ?? "Chưa cập nhật")</span></td><td class="text-white-50">@(item.Description ?? "—")</td></tr>
+                }
+            }
+            else { <tr><td colspan="5" class="text-center py-5 text-white-50">Chưa có giao dịch thanh toán nào.</td></tr> }
+            </tbody>
+        </table></div>
+    </div>
+</div>

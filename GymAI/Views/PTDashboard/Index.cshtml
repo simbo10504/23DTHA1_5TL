@@ -1,0 +1,141 @@
+@model IEnumerable<GymAI.Models.Member>
+
+@{
+    ViewData["Title"] = "Dashboard Huấn Luyện Viên PT – 5TL Gym";
+    string trainerName = (string)(Context.Session.GetString("FullName") ?? "Huấn Luyện Viên");
+}
+
+<div class="container-fluid py-4">
+
+    <!-- Top Header -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div>
+            <h2 class="text-white fw-bold mb-1 d-flex align-items-center gap-2">
+                <i class="fa-solid fa-chart-line text-success"></i>
+                Bảng Điều Khiển Huấn Luyện Viên PT
+            </h2>
+            <p class="text-white-50 mb-0">
+                Chào mừng trở lại, <strong class="text-success">@trainerName</strong> · Theo dõi tiến độ học viên và giáo án thể hình AI
+            </p>
+        </div>
+
+        <div class="d-flex gap-2">
+            <a href="/PT" class="btn btn-success fw-bold px-3 py-2 rounded-3 shadow">
+                <i class="fa-solid fa-users me-1"></i> Danh Sách Học Viên Của Tôi
+            </a>
+            <a href="/Chatbot" class="btn btn-outline-info px-3 py-2 rounded-3">
+                <i class="fa-solid fa-robot me-1"></i> Trợ Lý AI PT
+            </a>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="row g-3 mb-4">
+        <div class="col-sm-4">
+            <div class="card bg-dark border border-secondary border-opacity-25 rounded-4 p-4 shadow">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="text-white-50 text-uppercase small fw-bold">Học Viên Kèm Cặp</span>
+                    <i class="fa-solid fa-users text-success fs-3"></i>
+                </div>
+                <h2 class="fw-bold text-white mb-0">@ViewBag.TotalMembers <small style="font-size:14px;color:#34d399;">học viên</small></h2>
+                <small class="text-white-50 mt-1 d-block">100% Gói tập cá nhân hóa AI</small>
+            </div>
+        </div>
+
+        <div class="col-sm-4">
+            <div class="card bg-dark border border-secondary border-opacity-25 rounded-4 p-4 shadow">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="text-white-50 text-uppercase small fw-bold">Lượt Đánh Giá InBody</span>
+                    <i class="fa-solid fa-heart-pulse text-info fs-3"></i>
+                </div>
+                <h2 class="fw-bold text-white mb-0">@(ViewBag.AssessmentsCount ?? 12) <small style="font-size:14px;color:#38bdf8;">lần quét</small></h2>
+                <small class="text-white-50 mt-1 d-block">Đo lường cơ - mỡ định kỳ</small>
+            </div>
+        </div>
+
+        <div class="col-sm-4">
+            <div class="card bg-dark border border-secondary border-opacity-25 rounded-4 p-4 shadow">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="text-white-50 text-uppercase small fw-bold">Chứng Nhận Đã Cấp</span>
+                    <i class="fa-solid fa-award text-warning fs-3"></i>
+                </div>
+                <h2 class="fw-bold text-white mb-0">@(ViewBag.CertificatesCount ?? 4) <small style="font-size:14px;color:#facc15;">bằng cấp</small></h2>
+                <small class="text-white-50 mt-1 d-block">Xác nhận chuyển giao mục tiêu</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student List Overview -->
+    <div class="card bg-dark border border-secondary border-opacity-25 rounded-4 p-4 shadow">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <h5 class="text-white fw-bold mb-0">
+                <i class="fa-solid fa-list-check text-success me-2"></i>
+                Học Viên Đang Huấn Luyện
+            </h5>
+            <a href="/PT" class="btn btn-sm btn-outline-light">Quản lý chi tiết & Sơ đồ</a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+                <thead class="text-white-50">
+                    <tr>
+                        <th>Học viên</th>
+                        <th>Số điện thoại</th>
+                        <th>Gói tập</th>
+                        <th>BMI AI</th>
+                        <th>Phân loại thể hình</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <strong class="text-white d-block">@item.FullName</strong>
+                                    <small class="text-white-50">@(item.BirthDate.HasValue ? "Sinh ngày: " + item.BirthDate.Value.ToString("dd/MM/yyyy") : "")</small>
+                                </td>
+                                <td>@item.Phone</td>
+                                <td>
+                                    <span class="badge bg-info bg-opacity-20 text-info border border-info">
+                                        @(item.Package?.Name ?? "Smart AI VIP")
+                                    </span>
+                                </td>
+                                <td>
+                                    <strong class="text-warning">@(item.CalculatedBMI > 0 ? item.CalculatedBMI.ToString() : "--")</strong>
+                                </td>
+                                <td>
+                                    <span class="badge bg-secondary">@item.BMICategory</span>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <a href="/Assessment/Create?memberId=@item.Id" class="btn btn-sm btn-outline-success">
+                                            <i class="fa-solid fa-heart-pulse me-1"></i> Đánh giá
+                                        </a>
+                                        <a href="/Certificate/Create?memberId=@item.Id" class="btn btn-sm btn-outline-warning">
+                                            <i class="fa-solid fa-award me-1"></i> Cấp bằng
+                                        </a>
+                                        <a href="/PT/MemberDetails/@item.Id" class="btn btn-sm btn-outline-light">
+                                            <i class="fa-solid fa-eye"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-white-50">
+                                Chưa có học viên nào được phân công.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

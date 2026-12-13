@@ -1,0 +1,945 @@
+
+@using GymAI.Models
+@{
+    ViewData["Title"] = "5TL GYM AI - Phòng Tập Cao Cấp Ứng Dụng Trí Tuệ Nhân Tạo";
+    var packages = ViewBag.Packages as List<GymAI.Models.Package> ?? new List<GymAI.Models.Package>();
+    var trainers = ViewBag.Trainers as List<GymAI.Models.Trainer> ?? new List<GymAI.Models.Trainer>();
+    var totalMem = (int)(ViewBag.TotalMembers ?? 0);
+
+    string pkgGrid = packages.Count >= 3
+        ? "gym-pkg-grid-3"
+        : (packages.Count == 2 ? "gym-pkg-grid-2" : "gym-pkg-grid-1");
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/home.css" asp-append-version="true" />
+}
+
+<div class="gym-page">
+
+    <!-- HERO -->
+    <section class="gym-hero" id="hero">
+        <div class="container gym-hero-inner">
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-6">
+                    <div class="gym-hero-tag">
+                        <span class="gym-pulse"></span>
+                        5TL GYM AI &mdash; AI-POWERED FITNESS
+                    </div>
+
+                    <h1 class="gym-hero-h1">
+                        BỨT PHÁ<br />
+                        <span class="gym-accent-cyan">GIỚI HẠN</span><br />
+                        <span class="gym-outline-text">KIẾN TẠO</span><br />
+                        BẢN THÂN
+                    </h1>
+
+                    <p class="gym-hero-desc">
+                        Trải nghiệm phòng tập hiện đại kết hợp công nghệ quản lý thông minh,
+                        đội ngũ huấn luyện viên chuyên môn và hệ thống theo dõi tiến trình
+                        cá nhân hóa.
+                    </p>
+
+                    <div class="gym-hero-actions">
+                        <a href="/Account/Login" class="gym-btn gym-btn-primary gym-btn-lg">
+                            <i class="fa-solid fa-bolt"></i>
+                            Đăng Ký Ngay
+                        </a>
+
+                        <a href="#services" class="gym-btn gym-btn-ghost gym-btn-lg">
+                            <i class="fa-solid fa-circle-play"></i>
+                            Khám Phá
+                        </a>
+                    </div>
+
+                    <div class="gym-hero-trust">
+                        <div class="gym-trust-item">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>Hệ thống quản lý chuyên nghiệp</span>
+                        </div>
+
+                        <div class="gym-trust-item">
+                            <i class="fa-solid fa-robot"></i>
+                            <span>AI Chatbot 24/7</span>
+                        </div>
+
+                        <div class="gym-trust-item">
+                            <i class="fa-solid fa-qrcode"></i>
+                            <span>Check-in QR Code</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 d-none d-lg-block">
+                    <div class="gym-hero-visual">
+                        <div class="gym-hero-img-wrap">
+                            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=900&q=85"
+                                 alt="5TL Gym AI - Không gian tập luyện" />
+                        </div>
+
+                        <div class="gym-float-card card-a">
+                            <div class="gym-float-card-label">
+                                <span class="gym-live-dot"></span>
+                                Hệ thống trực tuyến
+                            </div>
+                            <div class="gym-float-card-val">
+                                @(totalMem > 0 ? totalMem.ToString("N0") : "---")
+                            </div>
+                            <div class="gym-float-card-sub">Hội viên</div>
+                        </div>
+
+                        <div class="gym-float-card card-b">
+                            <div class="gym-float-card-label">Gói tập hiện có</div>
+                            <div class="gym-float-card-val">
+                                @(packages.Count > 0 ? packages.Count.ToString() : "---")
+                            </div>
+                            <div class="gym-float-card-sub">Gói tập linh hoạt</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- STATISTICS -->
+    <div class="gym-stats-bar">
+        <div class="container">
+            <div class="gym-stat-row">
+
+                <div class="gym-stat-cell">
+                    <div class="gym-stat-num">
+                        <span class="gym-count" data-target="@totalMem">
+                            @(totalMem > 0 ? totalMem.ToString() : "0")
+                        </span>
+                        <span class="gym-num-accent">+</span>
+                    </div>
+                    <div class="gym-stat-label">Hội viên</div>
+                </div>
+
+                <div class="gym-stat-cell">
+                    <div class="gym-stat-num">
+                        <span class="gym-count" data-target="@packages.Count">@packages.Count</span>
+                    </div>
+                    <div class="gym-stat-label">Gói tập</div>
+                </div>
+
+                <div class="gym-stat-cell">
+                    <div class="gym-stat-num">
+                        <span class="gym-count" data-target="@trainers.Count">@trainers.Count</span>
+                    </div>
+                    <div class="gym-stat-label">Huấn luyện viên</div>
+                </div>
+
+                <div class="gym-stat-cell">
+                    <div class="gym-stat-num">
+                        <span class="gym-num-accent">24</span>/7
+                    </div>
+                    <div class="gym-stat-label">AI Chatbot hỗ trợ</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="gym-section gym-section-dark" id="about">
+        <div class="container">
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-5 gym-reveal gym-reveal-left">
+                    <div class="gym-about-img">
+                        <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=700&q=85"
+                             alt="Không gian tập luyện 5TL Gym" />
+
+                        <div class="gym-about-img-badge">
+                            <div class="num">
+                                @(trainers.Count > 0 ? trainers.Count.ToString() : "PT")
+                            </div>
+                            <div class="lbl">HLV chuyên môn</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7 gym-reveal gym-delay-1">
+                    <div class="gym-eyebrow">Giới thiệu</div>
+
+                    <h2 class="gym-section-title">
+                        HƠN CẢ MỘT<br />
+                        PHÒNG TẬP
+                    </h2>
+
+                    <p class="gym-section-sub">
+                        5TL Gym AI kết hợp không gian tập luyện hiện đại với công nghệ
+                        quản lý thông minh. Mỗi hành trình tập luyện đều có mục tiêu
+                        rõ ràng và tiến trình để bạn theo dõi.
+                    </p>
+
+                    <ul class="gym-feature-list">
+                        <li>
+                            <span class="gym-check-icon"><i class="fa-solid fa-check"></i></span>
+                            <span>Không gian tập luyện hiện đại, thiết bị chuyên nghiệp được bảo trì thường xuyên</span>
+                        </li>
+
+                        <li>
+                            <span class="gym-check-icon"><i class="fa-solid fa-check"></i></span>
+                            <span>Đội ngũ huấn luyện viên đồng hành cùng bạn trong hành trình tập luyện</span>
+                        </li>
+
+                        <li>
+                            <span class="gym-check-icon"><i class="fa-solid fa-check"></i></span>
+                            <span>Quản lý hội viên, theo dõi chỉ số cơ thể và lịch sử check-in tập trung</span>
+                        </li>
+
+                        <li>
+                            <span class="gym-check-icon"><i class="fa-solid fa-check"></i></span>
+                            <span>AI Chatbot hỗ trợ giải đáp các câu hỏi về tập luyện khi cần</span>
+                        </li>
+
+                        <li>
+                            <span class="gym-check-icon"><i class="fa-solid fa-check"></i></span>
+                            <span>Hệ thống chứng nhận ghi nhận thành tích và tiến trình của hội viên</span>
+                        </li>
+                    </ul>
+
+                    <div class="d-flex gap-3 flex-wrap mt-4">
+                        <a href="/Account/Login" class="gym-btn gym-btn-primary">
+                            <i class="fa-solid fa-user-plus"></i>
+                            Trở thành hội viên
+                        </a>
+
+                        <a href="#ai-features" class="gym-btn gym-btn-ghost">
+                            <i class="fa-solid fa-microchip"></i>
+                            Công nghệ AI
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- AI TECHNOLOGY -->
+    <section class="gym-section gym-section-black" id="ai-features">
+        <div class="container">
+
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-5 gym-reveal gym-reveal-left">
+                    <div class="gym-eyebrow">Công nghệ</div>
+
+                    <h2 class="gym-section-title">
+                        SMART FITNESS.<br />
+                        SMARTER<br />
+                        PROGRESS.
+                    </h2>
+
+                    <p class="gym-section-sub">
+                        Hệ thống quản lý hỗ trợ theo dõi tiến trình, cá nhân hóa thông tin
+                        và nâng cao trải nghiệm tập luyện của hội viên.
+                    </p>
+
+                    <div class="mt-4">
+                        <a href="/Chatbot" class="gym-btn gym-btn-cyan">
+                            <i class="fa-solid fa-robot"></i>
+                            Thử ngay AI Chatbot
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-7 gym-reveal gym-delay-1">
+                    <div class="gym-ai-grid">
+
+                        <div class="gym-ai-card">
+                            <div class="gym-ai-icon blue">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </div>
+                            <h4>Theo dõi chỉ số BMI</h4>
+                            <p>
+                                Theo dõi chiều cao, cân nặng, BMI và các chỉ số cơ thể.
+                                Dữ liệu hiển thị theo thông tin đã ghi nhận trong hệ thống.
+                            </p>
+                            <span class="gym-ai-badge live">
+                                <i class="fa-solid fa-circle" style="font-size:7px;"></i>
+                                Đã triển khai
+                            </span>
+                        </div>
+
+                        <div class="gym-ai-card">
+                            <div class="gym-ai-icon cyan">
+                                <i class="fa-solid fa-qrcode"></i>
+                            </div>
+                            <h4>Check-in QR thông minh</h4>
+                            <p>
+                                Check-in bằng QR Code và ghi nhận lịch sử tập luyện theo từng lượt.
+                            </p>
+                            <span class="gym-ai-badge live">
+                                <i class="fa-solid fa-circle" style="font-size:7px;"></i>
+                                Đã triển khai
+                            </span>
+                        </div>
+
+                        <div class="gym-ai-card">
+                            <div class="gym-ai-icon violet">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <h4>AI Chatbot tư vấn</h4>
+                            <p>
+                                Trợ lý hội thoại hỗ trợ câu hỏi về tập luyện và định hướng thể chất.
+                            </p>
+                            <span class="gym-ai-badge live">
+                                <i class="fa-solid fa-circle" style="font-size:7px;"></i>
+                                Đã triển khai
+                            </span>
+                        </div>
+
+                        <div class="gym-ai-card">
+                            <div class="gym-ai-icon green">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <h4>Chứng nhận tiến trình</h4>
+                            <p>
+                                Ghi nhận thành tích tập luyện của hội viên theo quy trình xác nhận hiện có.
+                            </p>
+                            <span class="gym-ai-badge live">
+                                <i class="fa-solid fa-circle" style="font-size:7px;"></i>
+                                Đã triển khai
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- SYSTEM OVERVIEW -->
+            <div class="row mt-5">
+                <div class="col-12">
+                    <div class="gym-ai-visual-wrap gym-reveal">
+                        <div class="row g-4 align-items-center">
+
+                            <div class="col-md-6">
+                                <div class="gym-ai-visual-header">
+                                    <i class="fa-solid fa-chart-bar" style="color:var(--g-cyan);"></i>
+                                    Tổng quan hệ thống 5TL Gym AI
+                                    <span class="gym-live-dot"></span>
+                                </div>
+
+                                <div class="gym-ai-metric-grid">
+                                    <div class="gym-ai-metric-box">
+                                        <div class="val" style="color:#60a5fa;">
+                                            @(totalMem > 0 ? totalMem.ToString("N0") : "---")
+                                        </div>
+                                        <div class="lbl">Hội viên</div>
+                                    </div>
+
+                                    <div class="gym-ai-metric-box">
+                                        <div class="val" style="color:var(--g-cyan);">
+                                            @(packages.Count > 0 ? packages.Count.ToString() : "---")
+                                        </div>
+                                        <div class="lbl">Gói tập</div>
+                                    </div>
+
+                                    <div class="gym-ai-metric-box">
+                                        <div class="val" style="color:#a78bfa;">
+                                            @(trainers.Count > 0 ? trainers.Count.ToString() : "---")
+                                        </div>
+                                        <div class="lbl">HLV</div>
+                                    </div>
+
+                                    <div class="gym-ai-metric-box">
+                                        <div class="val" style="color:#34d399;">24/7</div>
+                                        <div class="lbl">AI Online</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="gym-ai-progress">
+                                    <div class="gym-ai-progress-row">
+                                        <span>Quản lý hội viên</span>
+                                        <div class="gym-ai-progress-bar">
+                                            <div class="gym-ai-progress-fill" style="width:100%;"></div>
+                                        </div>
+                                        <span style="color:#34d399;">Active</span>
+                                    </div>
+
+                                    <div class="gym-ai-progress-row">
+                                        <span>Check-in QR</span>
+                                        <div class="gym-ai-progress-bar">
+                                            <div class="gym-ai-progress-fill" style="width:100%;"></div>
+                                        </div>
+                                        <span style="color:#34d399;">Active</span>
+                                    </div>
+
+                                    <div class="gym-ai-progress-row">
+                                        <span>AI Chatbot</span>
+                                        <div class="gym-ai-progress-bar">
+                                            <div class="gym-ai-progress-fill" style="width:100%;"></div>
+                                        </div>
+                                        <span style="color:#34d399;">Active</span>
+                                    </div>
+
+                                    <div class="gym-ai-progress-row">
+                                        <span>Theo dõi BMI</span>
+                                        <div class="gym-ai-progress-bar">
+                                            <div class="gym-ai-progress-fill" style="width:100%;"></div>
+                                        </div>
+                                        <span style="color:#34d399;">Active</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PROGRAMS -->
+    <section class="gym-section gym-section-dark" id="services">
+        <div class="container">
+
+            <div class="gym-section-label text-center gym-reveal">
+                <div class="gym-eyebrow" style="justify-content:center;">Chương trình</div>
+                <h2 class="gym-section-title">
+                    KHÁM PHÁ TRẢI<br />
+                    NGHIỆM TẬP LUYỆN
+                </h2>
+                <p class="gym-section-sub mx-auto">
+                    Chương trình tập luyện đa dạng, phù hợp với nhu cầu và mục tiêu
+                    của từng hội viên.
+                </p>
+            </div>
+
+            <div class="gym-programs-grid">
+
+                <div class="gym-prog-card gym-reveal">
+                    <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&q=85"
+                         alt="Gym Fitness" />
+                    <div class="gym-prog-overlay">
+                        <span class="gym-prog-tag">Luyện tập cơ bản</span>
+                        <div class="gym-prog-title">GYM & FITNESS</div>
+                        <p class="gym-prog-desc">
+                            Khu vực tạ và máy tập đa dạng, phù hợp với nhiều cấp độ tập luyện.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="gym-prog-card gym-reveal gym-delay-1">
+                    <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&q=85"
+                         alt="Personal Training" />
+                    <div class="gym-prog-overlay">
+                        <span class="gym-prog-tag">Huấn luyện cá nhân</span>
+                        <div class="gym-prog-title">PERSONAL TRAINING</div>
+                        <p class="gym-prog-desc">
+                            Chương trình tập luyện cá nhân được xây dựng theo mục tiêu
+                            và thể trạng của từng người.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="gym-prog-card gym-reveal gym-delay-2">
+                    <img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?w=600&q=85"
+                         alt="Cardio" />
+                    <div class="gym-prog-overlay">
+                        <span class="gym-prog-tag">Sức bền tim mạch</span>
+                        <div class="gym-prog-title">CARDIO & ENDURANCE</div>
+                        <p class="gym-prog-desc">
+                            Nâng cao sức bền với các bài tập cardio phù hợp với mục tiêu tập luyện.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- PROMOTIONS -->
+    <section class="gym-promo-strip" id="promotions">
+        <div class="container gym-promo-inner">
+            <div class="gym-promo-copy">
+                <div class="gym-eyebrow">
+                    <i class="fa-solid fa-tag"></i>
+                    Ưu đãi & gói tập
+                </div>
+
+                <h2>Chọn hành trình phù hợp với bạn</h2>
+
+                <p>
+                    Thông tin giá và chương trình ưu đãi được cập nhật theo dữ liệu
+                    của hệ thống. Hãy xem các gói tập hiện có để lựa chọn phù hợp.
+                </p>
+            </div>
+
+            <a href="#packages" class="gym-btn gym-btn-primary">
+                <i class="fa-solid fa-arrow-right"></i>
+                Xem gói tập
+            </a>
+        </div>
+    </section>
+
+    <!-- PACKAGES -->
+    <section class="gym-section gym-section-black" id="packages">
+        <div class="container">
+
+            <div class="gym-section-label text-center gym-reveal">
+                <div class="gym-eyebrow" style="justify-content:center;">Bảng giá</div>
+                <h2 class="gym-section-title">
+                    CHỌN GÓI TẬP<br />
+                    PHÙ HỢP
+                </h2>
+
+                <p class="gym-section-sub mx-auto">
+                    @if (packages.Count == 0)
+                    {
+                        <span>Dữ liệu gói tập đang được cập nhật. Vui lòng liên hệ để được tư vấn.</span>
+                    }
+                    else
+                    {
+                        <span>Giá hiển thị được lấy từ dữ liệu gói tập trong hệ thống.</span>
+                    }
+                </p>
+            </div>
+
+            <div class="gym-pkg-grid @pkgGrid">
+                @if (packages.Count > 0)
+                {
+                    @for (int i = 0; i < packages.Count; i++)
+                    {
+                        var pkg = packages[i];
+                        bool featured = (packages.Count >= 2 && i == 1) || (packages.Count == 1);
+
+                        <div class="gym-pkg-card @(featured ? "gym-pkg-featured" : "") gym-reveal">
+
+                            @if (featured)
+                            {
+                                <div class="gym-pkg-badge">PHỔ BIẾN NHẤT</div>
+                            }
+
+                            <div>
+                                <h3 class="gym-pkg-name">@pkg.Name</h3>
+                                <div class="gym-pkg-duration">
+                                    <i class="fa-regular fa-calendar"></i>
+                                    @pkg.DurationMonth tháng
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="gym-pkg-price">
+                                    <span class="gym-pkg-currency">&#8363;</span>@pkg.Price.ToString("N0")
+                                </div>
+                                <div class="gym-pkg-per">/ tháng</div>
+                            </div>
+
+                            @if (!string.IsNullOrWhiteSpace(pkg.Promotion))
+                            {
+                                <div class="gym-pkg-promo">
+                                    <i class="fa-solid fa-tag"></i>
+                                    @pkg.Promotion
+                                </div>
+                            }
+
+                            <a href="/Account/Login"
+                               class="gym-btn @(featured ? "gym-btn-primary" : "gym-btn-outline") w-100 justify-content-center">
+                                Đăng ký gói này
+                            </a>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="gym-pkg-card gym-reveal"
+                         style="grid-column:1/-1;max-width:400px;margin:0 auto;">
+
+                        <div>
+                            <h3 class="gym-pkg-name">Liên hệ để biết bảng giá</h3>
+                            <div class="gym-pkg-duration">
+                                <i class="fa-regular fa-calendar"></i>
+                                Linh hoạt
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="gym-pkg-price">
+                                <span class="gym-pkg-currency">&#8363;</span>---
+                            </div>
+                            <div class="gym-pkg-per">Dữ liệu đang cập nhật</div>
+                        </div>
+
+                        <div class="gym-pkg-note">
+                            Bảng giá sẽ hiển thị khi có dữ liệu gói tập trong hệ thống.
+                        </div>
+
+                        <a href="/Account/Login"
+                           class="gym-btn gym-btn-primary w-100 justify-content-center">
+                            Liên hệ tư vấn
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+    <!-- TRAINERS -->
+    <section class="gym-section gym-section-dark" id="trainers">
+        <div class="container">
+
+            <div class="gym-section-label text-center gym-reveal">
+                <div class="gym-eyebrow" style="justify-content:center;">Đội ngũ</div>
+                <h2 class="gym-section-title">
+                    HUẤN LUYỆN VIÊN<br />
+                    CHUYÊN MÔN
+                </h2>
+                <p class="gym-section-sub mx-auto">
+                    Đội ngũ huấn luyện viên đồng hành cùng bạn trong quá trình tập luyện.
+                </p>
+            </div>
+
+            @if (trainers.Count > 0)
+            {
+                <div class="row g-4">
+                    @foreach (var trainer in trainers.Take(4))
+                    {
+                        <div class="col-lg-3 col-md-6 gym-reveal">
+                            <div class="gym-trainer-card h-100">
+                                <div class="gym-trainer-avatar">
+                                    <i class="fa-solid fa-user-tie"
+                                       style="font-size:3rem;color:rgba(37,99,235,0.7);position:relative;z-index:1;"></i>
+                                </div>
+
+                                <div class="gym-trainer-body">
+                                    <h4 class="gym-trainer-name">@trainer.FullName</h4>
+
+                                    @if (!string.IsNullOrWhiteSpace(trainer.Specialty))
+                                    {
+                                        <div class="gym-trainer-spec">
+                                            <i class="fa-solid fa-star" style="font-size:10px;"></i>
+                                            @trainer.Specialty
+                                        </div>
+                                    }
+
+                                    @if (!string.IsNullOrWhiteSpace(trainer.Experience))
+                                    {
+                                        <div class="gym-trainer-exp">
+                                            <i class="fa-solid fa-briefcase"></i>
+                                            @trainer.Experience
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                @if (trainers.Count > 4)
+                {
+                    <div class="text-center mt-5 gym-reveal">
+                        <a href="/Account/Login" class="gym-btn gym-btn-ghost">
+                            <i class="fa-solid fa-users"></i>
+                            Xem tất cả @trainers.Count HLV
+                        </a>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="row g-4">
+                    @{
+                        string[] dN = {
+                            "Nguyễn Văn Hùng",
+                            "Trần Thị Bích",
+                            "Lê Minh Tuấn",
+                            "Phạm Thị Lan"
+                        };
+
+                        string[] dS = {
+                            "Sức mạnh & tăng cơ",
+                            "Yoga & phục hồi",
+                            "Cardio & HIIT",
+                            "Dinh dưỡng & thể hình"
+                        };
+                    }
+
+                    @for (int d = 0; d < 4; d++)
+                    {
+                        <div class="col-lg-3 col-md-6 gym-reveal">
+                            <div class="gym-trainer-card h-100">
+                                <div class="gym-trainer-avatar">
+                                    <i class="fa-solid fa-user-tie"
+                                       style="font-size:3rem;color:rgba(37,99,235,0.7);position:relative;z-index:1;"></i>
+                                </div>
+
+                                <div class="gym-trainer-body">
+                                    <h4 class="gym-trainer-name">@dN[d]</h4>
+
+                                    <div class="gym-trainer-spec">
+                                        <i class="fa-solid fa-star" style="font-size:10px;"></i>
+                                        @dS[d]
+                                    </div>
+
+                                    <span class="gym-demo-tag">Dữ liệu minh họa</span>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="gym-section gym-section-black" id="feedbacks">
+        <div class="container">
+
+            <div class="gym-section-label text-center gym-reveal">
+                <div class="gym-eyebrow" style="justify-content:center;">Cảm nhận</div>
+                <h2 class="gym-section-title">
+                    CẢM NHẬN TỪ<br />
+                    HỘI VIÊN
+                </h2>
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-lg-4 col-md-6 gym-reveal">
+                    <div class="gym-testi-card">
+                        <div class="gym-testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+
+                        <p class="gym-testi-quote">
+                            Không gian phòng tập rộng rãi, sạch sẽ và trang bị đầy đủ.
+                            Huấn luyện viên nhiệt tình, hỗ trợ tận tâm.
+                            Đây là nội dung minh họa, không phải đánh giá đã xác thực.
+                        </p>
+
+                        <div class="gym-testi-author">
+                            <div class="gym-testi-avatar"
+                                 style="background:linear-gradient(135deg,#2563eb,#00d4ff);">N</div>
+
+                            <div>
+                                <div class="gym-testi-name">Nguyễn Thị Lan</div>
+                                <div class="gym-testi-role">Hội viên (dữ liệu minh họa)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 gym-reveal gym-delay-1">
+                    <div class="gym-testi-card">
+                        <div class="gym-testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+
+                        <p class="gym-testi-quote">
+                            Hệ thống check-in QR giúp ghi nhận lịch sử tập luyện thuận tiện.
+                            Đây là nội dung minh họa, không phải đánh giá đã xác thực.
+                        </p>
+
+                        <div class="gym-testi-author">
+                            <div class="gym-testi-avatar"
+                                 style="background:linear-gradient(135deg,#7c3aed,#2563eb);">T</div>
+
+                            <div>
+                                <div class="gym-testi-name">Trần Văn Minh</div>
+                                <div class="gym-testi-role">Hội viên (dữ liệu minh họa)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 gym-reveal gym-delay-2">
+                    <div class="gym-testi-card">
+                        <div class="gym-testi-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+
+                        <p class="gym-testi-quote">
+                            Chatbot có thể hỗ trợ trao đổi về tập luyện tùy theo chức năng
+                            đã triển khai. Đây là nội dung minh họa, không phải đánh giá đã xác thực.
+                        </p>
+
+                        <div class="gym-testi-author">
+                            <div class="gym-testi-avatar"
+                                 style="background:linear-gradient(135deg,#00d4ff,#2563eb);">L</div>
+
+                            <div>
+                                <div class="gym-testi-name">Lê Thị Hương</div>
+                                <div class="gym-testi-role">Hội viên (dữ liệu minh họa)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="gym-demo-notice gym-reveal">
+                * Các nhận xét trên là dữ liệu minh họa, không phải đánh giá thực tế đã được xác minh.
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="gym-cta-section">
+        <div class="container gym-cta-inner">
+
+            <div class="gym-eyebrow gym-reveal"
+                 style="justify-content:center;color:var(--g-cyan);">
+                Bắt đầu ngay
+            </div>
+
+            <h2 class="gym-cta-h2 gym-reveal gym-delay-1">
+                BẮT ĐẦU HÀNH TRÌNH<br />
+                CỦA BẠN
+            </h2>
+
+            <p class="gym-cta-desc gym-reveal gym-delay-2">
+                Mọi thay đổi tích cực đều bắt đầu từ một bước nhỏ.
+                Hãy khám phá 5TL Gym và lựa chọn gói tập phù hợp với bạn.
+            </p>
+
+            <div class="gym-cta-actions gym-reveal gym-delay-3">
+                <a href="/Account/Login" class="gym-btn gym-btn-primary gym-btn-lg">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Đăng ký thành viên
+                </a>
+
+                <a href="#packages" class="gym-btn gym-btn-ghost gym-btn-lg">
+                    <i class="fa-solid fa-layer-group"></i>
+                    Xem gói tập
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            "use strict";
+
+            // Hiệu ứng header khi cuộn trang
+            var header = document.querySelector(".site-header");
+
+            if (header) {
+                window.addEventListener("scroll", function () {
+                    header.classList.toggle("gym-scrolled", window.scrollY > 60);
+                }, { passive: true });
+            }
+
+            // Hiệu ứng xuất hiện khi cuộn đến section
+            var revealElements = document.querySelectorAll(".gym-reveal");
+
+            if ("IntersectionObserver" in window) {
+                var revealObserver = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("gym-visible");
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12 });
+
+                revealElements.forEach(function (element) {
+                    revealObserver.observe(element);
+                });
+            } else {
+                revealElements.forEach(function (element) {
+                    element.classList.add("gym-visible");
+                });
+            }
+
+            // Hiệu ứng đếm số liệu
+            function countUp(element) {
+                var target = parseInt(element.getAttribute("data-target"), 10) || 0;
+
+                if (target <= 0) {
+                    return;
+                }
+
+                var duration = 1500;
+                var startTime = performance.now();
+
+                function step(now) {
+                    var progress = Math.min((now - startTime) / duration, 1);
+                    var eased = 1 - Math.pow(1 - progress, 3);
+
+                    element.textContent = Math.round(eased * target);
+
+                    if (progress < 1) {
+                        requestAnimationFrame(step);
+                    }
+                }
+
+                requestAnimationFrame(step);
+            }
+
+            var countElements = document.querySelectorAll(".gym-count[data-target]");
+
+            if ("IntersectionObserver" in window) {
+                var countObserver = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            countUp(entry.target);
+                            countObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.5 });
+
+                countElements.forEach(function (element) {
+                    countObserver.observe(element);
+                });
+            } else {
+                countElements.forEach(countUp);
+            }
+
+            // Cuộn mượt đến các section
+            document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+                link.addEventListener("click", function (event) {
+                    var href = this.getAttribute("href");
+
+                    if (!href || href.length < 2) {
+                        return;
+                    }
+
+                    var target = document.getElementById(href.substring(1));
+
+                    if (target) {
+                        event.preventDefault();
+
+                        window.scrollTo({
+                            top: target.getBoundingClientRect().top + window.scrollY - 88,
+                            behavior: "smooth"
+                        });
+                    }
+                });
+            });
+
+            // Hiệu ứng thanh tiến trình
+            if ("IntersectionObserver" in window) {
+                var visual = document.querySelector(".gym-ai-visual-wrap");
+
+                if (visual) {
+                    var progressObserver = new IntersectionObserver(function (entries) {
+                        entries.forEach(function (entry) {
+                            if (entry.isIntersecting) {
+                                entry.target.querySelectorAll(".gym-ai-progress-fill").forEach(function (bar) {
+                                    var width = bar.style.width;
+
+                                    bar.style.width = "0";
+
+                                    setTimeout(function () {
+                                        bar.style.transition = "width 1.2s cubic-bezier(0.4,0,0.2,1)";
+                                        bar.style.width = width;
+                                    }, 150);
+                                });
+
+                                progressObserver.unobserve(entry.target);
+                            }
+                        });
+                    }, { threshold: 0.3 });
+
+                    progressObserver.observe(visual);
+                }
+            }
+        })();
+    </script>
+}

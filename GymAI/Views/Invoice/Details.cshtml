@@ -1,0 +1,81 @@
+﻿@model GymAI.Models.Invoice
+
+@{
+    ViewData["Title"] = "Chi tiết hóa đơn";
+}
+
+<div class="card shadow">
+
+    <div class="card-header bg-success text-white">
+
+        <h3>HÓA ĐƠN THANH TOÁN</h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <p>
+            <strong>Mã hóa đơn:</strong>
+            @Model.Id
+        </p>
+
+        <p>
+            <strong>Ngày lập:</strong>
+            @Model.InvoiceDate.ToString("dd/MM/yyyy")
+        </p>
+
+        <hr />
+
+        <h5>Thông tin hội viên</h5>
+
+        <p>
+            <strong>Họ tên:</strong>
+            @Model.Member?.FullName
+        </p>
+
+        <p>
+            <strong>SĐT:</strong>
+            @Model.Member?.Phone
+        </p>
+
+        <p>
+            <strong>Gói tập:</strong>
+            @Model.Member?.Package?.Name
+        </p>
+
+        <p>
+            <strong>PT:</strong>
+            @Model.Member?.Trainer?.FullName
+        </p>
+
+        <hr />
+
+        <h4 class="text-danger">
+
+            Tổng tiền:
+            @Model.TotalAmount.ToString("N0") VNĐ
+
+        </h4>
+
+        <p>
+            <strong>Ghi chú:</strong>
+            @Model.Note
+        </p>
+
+        <button onclick="window.print()"
+                class="btn btn-success">
+
+            In hóa đơn
+
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-secondary">
+
+            Quay lại
+
+        </a>
+
+    </div>
+
+</div>

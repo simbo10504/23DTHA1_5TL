@@ -1,0 +1,232 @@
+@model GymAI.Models.User
+
+@{
+    ViewData["Title"] = "Đăng ký tài khoản";
+    Layout = "_Layout";
+}
+
+<div class="login-page" style="padding: 60px 0;">
+    <div class="login-bg-decor"></div>
+    <div class="decor-circle" style="width:500px;height:500px;background:#1e4d9b;top:-100px;left:-120px;"></div>
+    <div class="decor-circle" style="width:350px;height:350px;background:#00c6ff;bottom:-80px;right:-60px;"></div>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+
+                <div class="login-card" style="max-width:560px;margin:0 auto;">
+
+                    <!-- Logo -->
+                    <div class="login-logo">
+                        <div class="login-logo-icon">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </div>
+                        <h2>Tạo tài khoản</h2>
+                        <p>Bắt đầu hành trình khỏe mạnh cùng 5TL GYM</p>
+                    </div>
+
+                    <!-- Benefits -->
+                    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:28px;">
+                        <div style="text-align:center;padding:10px 6px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.10);border-radius:10px;">
+                            <i class="fa-solid fa-robot" style="color:#3b82f6;font-size:18px;display:block;margin-bottom:5px;"></i>
+                            <span style="font-size:10.5px;color:rgba(255,255,255,0.55);">AI Coaching</span>
+                        </div>
+                        <div style="text-align:center;padding:10px 6px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.10);border-radius:10px;">
+                            <i class="fa-solid fa-qrcode" style="color:#10b981;font-size:18px;display:block;margin-bottom:5px;"></i>
+                            <span style="font-size:10.5px;color:rgba(255,255,255,0.55);">Check-In QR</span>
+                        </div>
+                        <div style="text-align:center;padding:10px 6px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.10);border-radius:10px;">
+                            <i class="fa-solid fa-chart-line" style="color:#f59e0b;font-size:18px;display:block;margin-bottom:5px;"></i>
+                            <span style="font-size:10.5px;color:rgba(255,255,255,0.55);">Theo dõi KQ</span>
+                        </div>
+                    </div>
+
+                    <!-- Form -->
+                    <form asp-action="Register" id="registerForm">
+
+                        @if (ViewBag.Error != null)
+                        {
+                            <div class="alert-gym-error">
+                                <i class="fa-solid fa-circle-exclamation me-2"></i>
+                                @ViewBag.Error
+                            </div>
+                        }
+
+                        <!-- Họ tên -->
+                        <div class="mb-3">
+                            <label class="form-label-white" asp-for="FullName">
+                                <i class="fa-solid fa-id-card me-1"></i> Họ và tên
+                            </label>
+                            <input asp-for="FullName"
+                                   class="form-control-dark"
+                                   placeholder="Nhập họ và tên đầy đủ..."
+                                   autocomplete="name" />
+                            <span asp-validation-for="FullName" style="color:#f87171;font-size:12px;"></span>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label class="form-label-white">
+                                <i class="fa-solid fa-envelope me-1"></i> Email
+                            </label>
+                            <input name="Email" type="email"
+                                   class="form-control-dark"
+                                   placeholder="example@email.com"
+                                   autocomplete="email" />
+                        </div>
+
+                        <!-- Số điện thoại -->
+                        <div class="mb-3">
+                            <label class="form-label-white">
+                                <i class="fa-solid fa-phone me-1"></i> Số điện thoại
+                            </label>
+                            <input name="Phone" type="tel"
+                                   class="form-control-dark"
+                                   placeholder="0901 234 567" />
+                        </div>
+
+                        <!-- Tên đăng nhập -->
+                        <div class="mb-3">
+                            <label class="form-label-white" asp-for="Username">
+                                <i class="fa-solid fa-user me-1"></i> Tên đăng nhập
+                            </label>
+                            <input asp-for="Username"
+                                   class="form-control-dark"
+                                   placeholder="Chọn tên đăng nhập..."
+                                   autocomplete="username" />
+                            <span asp-validation-for="Username" style="color:#f87171;font-size:12px;"></span>
+                        </div>
+
+                        <!-- Mật khẩu -->
+                        <div class="mb-4">
+                            <label class="form-label-white" asp-for="Password">
+                                <i class="fa-solid fa-lock me-1"></i> Mật khẩu
+                            </label>
+                            <div style="position:relative;">
+                                <input asp-for="Password"
+                                       type="password"
+                                       class="form-control-dark"
+                                       placeholder="Tối thiểu 6 ký tự..."
+                                       style="padding-right:46px;"
+                                       autocomplete="new-password"
+                                       id="regPassword" />
+                                <button type="button"
+                                        onclick="toggleRegPassword()"
+                                        style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:rgba(255,255,255,0.45);cursor:pointer;padding:0;font-size:15px;">
+                                    <i class="fa-solid fa-eye" id="regEyeIcon"></i>
+                                </button>
+                            </div>
+                            <!-- Password strength -->
+                            <div style="margin-top:8px;">
+                                <div style="height:4px;background:rgba(255,255,255,0.10);border-radius:2px;overflow:hidden;">
+                                    <div id="pwdStrengthBar" style="height:100%;width:0%;border-radius:2px;transition:all 0.3s ease;"></div>
+                                </div>
+                                <span id="pwdStrengthText" style="font-size:11px;color:rgba(255,255,255,0.40);margin-top:4px;display:block;"></span>
+                            </div>
+                            <span asp-validation-for="Password" style="color:#f87171;font-size:12px;"></span>
+                        </div>
+
+                        <!-- Terms -->
+                        <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:20px;">
+                            <input type="checkbox" id="agreeTerms"
+                                   style="margin-top:3px;accent-color:var(--blue-400);" required />
+                            <label for="agreeTerms" style="font-size:13px;color:rgba(255,255,255,0.60);cursor:pointer;">
+                                Tôi đồng ý với
+                                <a href="#" style="color:var(--blue-200);">Điều khoản dịch vụ</a>
+                                và
+                                <a href="#" style="color:var(--blue-200);">Chính sách bảo mật</a>
+                                của 5TL GYM.
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-login" id="btnRegister">
+                            <i class="fa-solid fa-user-plus me-2"></i>
+                            Tạo tài khoản miễn phí
+                        </button>
+
+                    </form>
+
+                    <div class="login-footer-link" style="margin-top:20px;">
+                        Đã có tài khoản?
+                        <a href="/Account/Login">Đăng nhập ngay</a>
+                    </div>
+
+                    <div class="login-footer-link" style="margin-top:10px;">
+                        <a href="/" style="color:rgba(255,255,255,0.35);font-size:13px;">
+                            <i class="fa-solid fa-arrow-left me-1"></i> Về trang chủ
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Styles {
+<style>
+    body { background: var(--gym-bg); }
+    .main-content { min-height: unset; }
+    .gym-footer { display: none; }
+
+    .alert-gym-error {
+        background: rgba(239,68,68,0.15);
+        border: 1px solid rgba(239,68,68,0.35);
+        color: #fca5a5;
+        border-radius: var(--radius);
+        padding: 12px 16px;
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+</style>
+}
+
+@section Scripts {
+<script>
+    function toggleRegPassword() {
+        const pwd = document.getElementById('regPassword');
+        const icon = document.getElementById('regEyeIcon');
+        if (pwd.type === 'password') {
+            pwd.type = 'text';
+            icon.classList.replace('fa-eye', 'fa-eye-slash');
+        } else {
+            pwd.type = 'password';
+            icon.classList.replace('fa-eye-slash', 'fa-eye');
+        }
+    }
+
+    // Password strength indicator
+    document.getElementById('regPassword').addEventListener('input', function () {
+        const val = this.value;
+        const bar = document.getElementById('pwdStrengthBar');
+        const txt = document.getElementById('pwdStrengthText');
+        let strength = 0;
+        if (val.length >= 6) strength++;
+        if (val.length >= 10) strength++;
+        if (/[A-Z]/.test(val)) strength++;
+        if (/[0-9]/.test(val)) strength++;
+        if (/[^A-Za-z0-9]/.test(val)) strength++;
+
+        const levels = [
+            { w: '0%', color: '', label: '' },
+            { w: '20%', color: '#ef4444', label: 'Rất yếu' },
+            { w: '40%', color: '#f97316', label: 'Yếu' },
+            { w: '60%', color: '#f59e0b', label: 'Trung bình' },
+            { w: '80%', color: '#10b981', label: 'Mạnh' },
+            { w: '100%', color: '#06b6d4', label: 'Rất mạnh' }
+        ];
+        const l = levels[Math.min(strength, 5)];
+        bar.style.width = l.w;
+        bar.style.background = l.color;
+        txt.textContent = l.label;
+        txt.style.color = l.color;
+    });
+
+    // Loading state
+    document.getElementById('registerForm').addEventListener('submit', function () {
+        const btn = document.getElementById('btnRegister');
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> Đang tạo tài khoản...';
+        btn.disabled = true;
+    });
+</script>
+}

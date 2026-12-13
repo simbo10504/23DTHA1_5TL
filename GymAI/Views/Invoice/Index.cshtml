@@ -1,0 +1,56 @@
+﻿@model IEnumerable<GymAI.Models.Invoice>
+
+@{
+    ViewData["Title"] = "Danh sách hóa đơn";
+}
+
+<h2>Danh sách hóa đơn</h2>
+
+<table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Mã HĐ</th>
+            <th>Hội viên</th>
+            <th>Ngày lập</th>
+            <th>Tổng tiền</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>@item.Id</td>
+
+                <td>@item.Member?.FullName</td>
+
+                <td>
+                    @item.InvoiceDate.ToString("dd/MM/yyyy")
+                </td>
+
+                <td>
+                    @item.TotalAmount.ToString("N0") VNĐ
+                </td>
+
+                <td>
+
+                    <a asp-action="Details"
+                       asp-route-id="@item.Id"
+                       class="btn btn-primary btn-sm">
+
+                        Xem
+
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

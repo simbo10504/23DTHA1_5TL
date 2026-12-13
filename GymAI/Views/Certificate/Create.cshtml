@@ -1,0 +1,61 @@
+@model GymAI.Models.Certificate
+
+@{
+    ViewData["Title"] = "Cấp Chứng Nhận Cho Học Viên";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="card bg-dark text-white border border-secondary border-opacity-25 rounded-4 shadow-lg p-4">
+                
+                <div class="d-flex align-items-center justify-content-between pb-3 mb-4 border-bottom border-secondary border-opacity-25">
+                    <div>
+                        <h3 class="fw-bold mb-1 d-flex align-items-center gap-2">
+                            <i class="fa-solid fa-award text-warning"></i>
+                            Cấp Chứng Nhận Cho Học Viên
+                        </h3>
+                        <p class="text-white-50 mb-0">Sau khi nộp, hệ thống sẽ gửi thông báo phê duyệt tới tài khoản Quản trị viên (Admin)</p>
+                    </div>
+                    <a asp-action="Index" class="btn btn-outline-light btn-sm">
+                        <i class="fa-solid fa-arrow-left me-1"></i> Quay lại
+                    </a>
+                </div>
+
+                <form asp-action="Create" method="post">
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-3">
+                        <label class="form-label text-white-50">Chọn học viên nhận chứng nhận <span class="text-danger">*</span></label>
+                        <select asp-for="MemberId" asp-items="ViewBag.MemberId" class="form-select bg-secondary text-white border-0" required>
+                            <option value="">-- Chọn học viên --</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-white-50">Nội dung khóa học / Thành tích đạt được <span class="text-danger">*</span></label>
+                        <input asp-for="Result" class="form-control bg-secondary text-white border-0" placeholder="VD: Xuất sắc hoàn thành khóa 35 Phút AI Body Transformation" required />
+                    </div>
+
+                    <div class="p-3 rounded-3 mb-4 border border-warning border-opacity-25" style="background: rgba(245, 158, 11, 0.08);">
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <i class="fa-solid fa-bell text-warning"></i>
+                            <strong class="text-warning">Quy trình Phê Duyệt Nghiêm Ngặt</strong>
+                        </div>
+                        <small class="text-white-50 d-block">
+                            Theo quy định 5TL Gym, giấy chứng nhận sau khi HLV PT gửi lên sẽ ở trạng thái <strong>Chờ Admin duyệt</strong>. Khi Admin xác nhận, học viên sẽ nhận được thông báo và xem được bản in chính thức có mã QR code.
+                        </small>
+                    </div>
+
+                    <div class="d-flex align-items-center justify-content-end gap-3 pt-3 border-top border-secondary border-opacity-25">
+                        <a asp-action="Index" class="btn btn-outline-light px-4">Hủy</a>
+                        <button type="submit" class="btn btn-warning fw-bold text-dark px-4 py-2">
+                            <i class="fa-solid fa-paper-plane me-1"></i> Gửi Yêu Cầu Duyệt Chứng Nhận
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

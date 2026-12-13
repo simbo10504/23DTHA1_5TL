@@ -1,0 +1,73 @@
+﻿@model GymAI.Models.Assessment
+
+<div class="card shadow">
+
+    <div class="card-header bg-success text-white">
+
+        <h2>5TL GYM INBODY REPORT</h2>
+
+    </div>
+
+    <div class="card-body">
+
+        <h4>@Model.Member?.FullName</h4>
+
+        <hr />
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <h5>Chỉ số cơ thể</h5>
+
+                <p>Chiều cao: @Model.Height cm</p>
+
+                <p>Cân nặng: @Model.Weight kg</p>
+
+                <p>BMI: @Model.BMI.ToString("0.0")</p>
+
+                <p>Mỡ cơ thể: @Model.BodyFat %</p>
+
+                <p>Khối lượng cơ: @Model.MuscleMass kg</p>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <h5>Điểm InBody</h5>
+
+                <div class="progress" style="height:35px">
+
+                    <div class="progress-bar bg-success"
+                         style="width:@Model.Score%">
+
+                        @Model.Score
+
+                    </div>
+
+                </div>
+
+                <br />
+
+                <h4 class="text-danger">
+                    @Model.Result
+                </h4>
+
+            </div>
+
+        </div>
+
+        <hr />
+
+        <p>@Model.Note</p>
+
+        <button onclick="window.print()"
+                class="btn btn-success">
+
+            In báo cáo
+
+        </button>
+
+    </div>
+
+</div>

@@ -1,0 +1,105 @@
+﻿@model GymAI.Models.Member
+
+<h2>Thông tin học viên</h2>
+
+<div class="card">
+
+    <div class="card-body">
+
+        <h4>@Model.FullName</h4>
+
+        <p>
+            Gói tập:
+            @Model.Package?.Name
+        </p>
+
+        <p>
+            PT:
+            @Model.Trainer?.FullName
+        </p>
+
+    </div>
+
+</div>
+
+<div class="card mt-4">
+
+    <div class="card-header">
+
+        Lịch sử Check-In
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table">
+
+            @foreach (var item in ViewBag.CheckIns)
+            {
+                <tr>
+
+                    <td>
+                        @item.CheckInTime
+                    </td>
+
+                </tr>
+            }
+
+        </table>
+
+    </div>
+
+</div>
+
+<div class="card mt-4">
+
+    <div class="card-header">
+
+        Kết quả InBody
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table">
+
+            @foreach (var item in ViewBag.Assessments)
+            {
+                <tr>
+
+                    <td>
+                        @item.AssessmentDate.ToString("dd/MM/yyyy")
+                    </td>
+
+                    <td>
+                        @item.Result
+                    </td>
+
+                    <td>
+
+                        <a href="/Assessment/Report/@item.Id"
+                           class="btn btn-success">
+
+                            Xem
+
+                        </a>
+
+                    </td>
+
+                </tr>
+            }
+
+        </table>
+
+    </div>
+
+</div>
+
+<br />
+
+<a href="/Assessment/Create"
+   class="btn btn-danger">
+
+    Đánh giá học viên
+
+</a>

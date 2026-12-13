@@ -1,0 +1,210 @@
+@{
+ViewData["Title"] = "Đăng nhập";
+Layout = "_Layout";
+}
+
+<div class="login-page">
+    <!-- Background decoration -->
+    <div class="login-bg-decor"></div>
+
+    <!-- Decorative circles -->
+    <div class="decor-circle" style="width:500px;height:500px;background:#1e4d9b;top:-150px;right:-100px;"></div>
+    <div class="decor-circle" style="width:300px;height:300px;background:#00c6ff;bottom:-80px;left:-60px;"></div>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-10 col-md-8 col-lg-5">
+
+                <div class="login-card">
+
+                    <!-- Logo -->
+                    <div class="login-logo">
+                        <div class="login-logo-icon">
+                            <i class="fa-solid fa-dumbbell"></i>
+                        </div>
+                        <h2>5TL GYM</h2>
+                        <p>Đăng nhập vào tài khoản của bạn</p>
+                    </div>
+
+                    <!-- Form -->
+                    <form method="post" id="loginForm">
+
+                        @if (ViewBag.Error != null)
+                        {
+                            <div class="alert-gym-error">
+                                <i class="fa-solid fa-circle-exclamation me-2"></i>
+                                @ViewBag.Error
+                            </div>
+                        }
+
+                        <div class="mb-4">
+                            <label class="form-label-white" for="username">
+                                <i class="fa-solid fa-user me-1"></i> Tài khoản
+                            </label>
+                            <input id="username"
+                            name="username"
+                            type="text"
+                            class="form-control-dark"
+                            placeholder="Nhập tên đăng nhập..."
+                            autocomplete="username"
+                            required />
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label-white" for="password">
+                                <i class="fa-solid fa-lock me-1"></i> Mật khẩu
+                            </label>
+                            <div style="position:relative;">
+                                <input id="password"
+                                name="password"
+                                type="password"
+                                class="form-control-dark"
+                                placeholder="Nhập mật khẩu..."
+                                autocomplete="current-password"
+                                style="padding-right:46px;"
+                                required />
+                                <button type="button"
+                                id="togglePwd"
+                                onclick="togglePassword()"
+                                style="position:absolute;right:14px;top:50%;transform:translateY(-50%);background:none;border:none;color:rgba(255,255,255,0.45);cursor:pointer;padding:0;font-size:15px;">
+                                <i class="fa-solid fa-eye" id="eyeIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-login" id="btnLogin">
+                        <i class="fa-solid fa-right-to-bracket me-2"></i>
+                        Đăng nhập
+                    </button>
+
+                </form>
+
+                <!-- Divider -->
+                <div style="display:flex;align-items:center;gap:14px;margin:24px 0;">
+                    <div style="flex:1;height:1px;background:rgba(255,255,255,0.12);"></div>
+                    <span style="font-size:12px;color:rgba(255,255,255,0.35);">BẠN LÀ AI</span>
+                    <div style="flex:1;height:1px;background:rgba(255,255,255,0.12);"></div>
+                </div>
+
+                <!-- Demo accounts header -->
+                <div class="text-center mb-2">
+                    <small style="color:#00f2fe;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">
+                        <i class="fa-solid fa-sparkles me-1"></i> Tài khoản Demo trải nghiệm nhanh
+                    </small>
+                </div>
+
+                <!-- Interactive Demo Cards (1-click fill) -->
+                <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px;">
+                    <!-- Admin Card -->
+                    <button type="button"
+                    onclick="fillDemo('admin', '123')"
+                    class="btn-demo-role"
+                    title="Click để điền tài khoản Quản trị viên"
+                    style="text-align:center;padding:10px 4px;background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.4);border-radius:10px;cursor:pointer;color:#fff;transition:all 0.2s;">
+                    <i class="fa-solid fa-shield-halved" style="color:#60a5fa;font-size:18px;display:block;margin-bottom:4px;"></i>
+                    <strong style="font-size:12px;display:block;color:#93c5fd;">Admin</strong>
+                    <span style="font-size:10px;color:rgba(255,255,255,0.7);display:block;">admin / 123</span>
+                </button>
+
+                <!-- PT Card -->
+                <button type="button"
+                onclick="fillDemo('pt', '123')"
+                class="btn-demo-role"
+                title="Click để điền tài khoản Huấn luyện viên PT"
+                style="text-align:center;padding:10px 4px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.4);border-radius:10px;cursor:pointer;color:#fff;transition:all 0.2s;">
+                <i class="fa-solid fa-user-tie" style="color:#34d399;font-size:18px;display:block;margin-bottom:4px;"></i>
+                <strong style="font-size:12px;display:block;color:#6ee7b7;">HLV PT</strong>
+                <span style="font-size:10px;color:rgba(255,255,255,0.7);display:block;">pt / 123</span>
+            </button>
+
+            <!-- Member Card -->
+            <button type="button"
+            onclick="fillDemo('hoivien', '123')"
+            class="btn-demo-role"
+            title="Click để điền tài khoản Hội viên"
+            style="text-align:center;padding:10px 4px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.4);border-radius:10px;cursor:pointer;color:#fff;transition:all 0.2s;">
+            <i class="fa-solid fa-id-card" style="color:#fbbf24;font-size:18px;display:block;margin-bottom:4px;"></i>
+            <strong style="font-size:12px;display:block;color:#fde68a;">Hội viên</strong>
+            <span style="font-size:10px;color:rgba(255,255,255,0.7);display:block;">hoivien / 123</span>
+        </button>
+    </div>
+
+    <div class="login-footer-link">
+        Chưa có tài khoản?
+        <a href="/Account/Register">Đăng ký ngay</a>
+    </div>
+
+    <div class="login-footer-link" style="margin-top:10px;">
+        <a href="/" style="color:rgba(255,255,255,0.35);font-size:13px;">
+            <i class="fa-solid fa-arrow-left me-1"></i> Về trang chủ
+        </a>
+    </div>
+
+</div>
+
+</div>
+</div>
+</div>
+</div>
+
+@section Styles {
+<style>
+    body { background: var(--gym-bg); }
+    .main-content { min-height: unset; }
+    .gym-footer { display: none; }
+
+    .alert-gym-error {
+    background: rgba(239,68,68,0.15);
+    border: 1px solid rgba(239,68,68,0.35);
+    color: #fca5a5;
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.btn-demo-role:hover {
+transform: translateY(-2px);
+box-shadow: 0 4px 12px rgba(0, 242, 254, 0.25);
+border-color: rgba(0, 242, 254, 0.6) !important;
+background: rgba(255, 255, 255, 0.12) !important;
+}
+</style>
+}
+
+@section Scripts {
+<script>
+    function fillDemo(username, password) {
+    const uInput = document.getElementById('username');
+    const pInput = document.getElementById('password');
+    uInput.value = username;
+    pInput.value = password;
+
+    // Hiệu ứng animation focus & pulse vào nút đăng nhập
+    const btn = document.getElementById('btnLogin');
+    btn.style.transform = 'scale(1.03)';
+    setTimeout(() => { btn.style.transform = 'scale(1)'; }, 200);
+}
+
+function togglePassword() {
+const pwd = document.getElementById('password');
+const icon = document.getElementById('eyeIcon');
+if (pwd.type === 'password') {
+pwd.type = 'text';
+icon.classList.replace('fa-eye', 'fa-eye-slash');
+}
+else
+{
+    pwd.type = 'password';
+    icon.classList.replace('fa-eye-slash', 'fa-eye');
+}
+}
+
+// Loading state on submit
+document.getElementById('loginForm').addEventListener('submit', function () {
+const btn = document.getElementById('btnLogin');
+btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> Đang đăng nhập...';
+btn.disabled = true;
+});
+</script>
+}

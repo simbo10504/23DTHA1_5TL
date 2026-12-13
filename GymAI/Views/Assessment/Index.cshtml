@@ -1,0 +1,62 @@
+﻿@model IEnumerable<GymAI.Models.Assessment>
+
+@{
+    ViewData["Title"] = "Danh sách đánh giá";
+}
+
+<h2>Danh sách InBody</h2>
+
+<p>
+    <a asp-action="Create"
+       class="btn btn-success">
+        Thêm đánh giá
+    </a>
+</p>
+
+<table class="table table-bordered">
+
+    <thead>
+        <tr>
+            <th>Học viên</th>
+            <th>Ngày đánh giá</th>
+            <th>Kết quả</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>
+                    @item.Member?.FullName
+                </td>
+
+                <td>
+                    @item.AssessmentDate.ToString("dd/MM/yyyy")
+                </td>
+
+                <td>
+                    @item.Result
+                </td>
+
+                <td>
+
+                    <a asp-action="Report"
+                       asp-route-id="@item.Id"
+                       class="btn btn-primary btn-sm">
+
+                        Xem báo cáo
+
+                    </a>
+
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

@@ -1,0 +1,132 @@
+@using Microsoft.AspNetCore.Http
+@{
+    var role = Context.Session.GetString("Role");
+    var fullName = Context.Session.GetString("FullName") ?? "Tài khoản";
+    var isLoggedIn = !string.IsNullOrWhiteSpace(role);
+    var currentPath = Context.Request.Path.ToString().ToLowerInvariant();
+    var pageTitle = ViewData["Title"]?.ToString() ?? "Trung tâm điều hành";
+    var isHome = currentPath == "/" || currentPath.StartsWith("/home/index");
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101114" />
+    <meta name="description" content="5TL Gym AI – Hệ thống quản lý phòng gym thông minh." />
+    <title>@pageTitle - 5TL GYM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/layout-fixes.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/gym-v2-premium.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="gym-v2 @(isLoggedIn ? "is-authenticated" : "is-public")">
+@if (isLoggedIn)
+{
+    <div class="gym-sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="gym-sidebar" id="gymSidebar">
+        <a class="gym-sidebar-brand" asp-controller="Home" asp-action="Index">
+            <span class="gym-brand-mark"><i class="fa-solid fa-dumbbell"></i></span>
+            <span class="gym-brand-copy"><strong>5TL <em>GYM</em></strong><small>AI FITNESS MANAGEMENT</small></span>
+        </a>
+        <div class="gym-sidebar-caption">KHÔNG GIAN LÀM VIỆC</div>
+        <nav class="gym-side-nav" aria-label="Điều hướng chính">
+            @if (role == "Admin")
+            {
+                <a class="gym-side-link @(currentPath.Contains("admin/dashboard") ? "active" : "")" href="/Admin/Dashboard"><i class="fa-solid fa-chart-pie"></i><span>Tổng quan</span></a>
+                <div class="gym-side-label">QUẢN LÝ VẬN HÀNH</div>
+                <a class="gym-side-link @(currentPath.Contains("/member") ? "active" : "")" href="/Member"><i class="fa-solid fa-users"></i><span>Hội viên</span></a>
+                <a class="gym-side-link @(currentPath.Contains("/trainers") ? "active" : "")" href="/Trainers"><i class="fa-solid fa-user-tie"></i><span>Huấn luyện viên</span></a>
+                <a class="gym-side-link @(currentPath.Contains("/equipment") ? "active" : "")" href="/Equipment"><i class="fa-solid fa-dumbbell"></i><span>Thiết bị</span></a>
+                <a class="gym-side-link @(currentPath.Contains("/package") ? "active" : "")" href="/Package"><i class="fa-solid fa-box-open"></i><span>Gói tập</span></a>
+                <a class="gym-side-link @(currentPath.Contains("/promotion") ? "active" : "")" href="/Promotion"><i class="fa-solid fa-tags"></i><span>Khuyến mãi</span></a>
+                <div class="gym-side-label">TÀI CHÍNH & DỊCH VỤ</div>
+                <a class="gym-side-link @(currentPath.Contains("/payment") ? "active" : "")" href="/Payment"><i class="fa-solid fa-wallet"></i><span>Thanh toán</span></a>
+                <a class="gym-side-link @(currentPath.Contains("/invoice") ? "active" : "")" href="/Invoice"><i class="fa-solid fa-receipt"></i><span>Hóa đơn</span></a>
+                <a class="gym-side-link @(currentPath.Contains("manualcheckin") ? "active" : "")" href="/ManualCheckIn"><i class="fa-solid fa-clipboard-check"></i><span>Check-in</span></a>
+                <a class="gym-side-link @(currentPath.Contains("/certificate") ? "active" : "")" href="/Certificate"><i class="fa-solid fa-award"></i><span>Chứng nhận</span></a>
+                <a class="gym-side-link @(currentPath.Contains("/assessment") ? "active" : "")" href="/Assessment"><i class="fa-solid fa-heart-pulse"></i><span>Đánh giá InBody</span></a>
+                <div class="gym-side-label">CÔNG NGHỆ AI</div>
+                <a class="gym-side-link @(currentPath.Contains("/chatbot") ? "active" : "")" href="/ChatBot"><i class="fa-solid fa-robot"></i><span>Trợ lý AI</span><span class="gym-ai-dot"></span></a>
+            }
+            else if (role == "PT")
+            {
+                <a class="gym-side-link @(currentPath.Contains("ptdashboard") ? "active" : "")" href="/PTDashboard"><i class="fa-solid fa-chart-pie"></i><span>Tổng quan PT</span></a>
+                <a class="gym-side-link @(currentPath == "/pt" || currentPath.StartsWith("/pt/") ? "active" : "")" href="/PT"><i class="fa-solid fa-users"></i><span>Học viên phụ trách</span></a>
+                <a class="gym-side-link @(currentPath.Contains("/workout") ? "active" : "")" href="/Workout"><i class="fa-solid fa-dumbbell"></i><span>Thư viện bài tập</span></a>
+                <a class="gym-side-link @(currentPath.Contains("/assessment") ? "active" : "")" href="/Assessment"><i class="fa-solid fa-heart-pulse"></i><span>Đánh giá InBody</span></a>
+                <a class="gym-side-link @(currentPath.Contains("/certificate") ? "active" : "")" href="/Certificate"><i class="fa-solid fa-award"></i><span>Chứng nhận</span></a>
+                <a class="gym-side-link @(currentPath.Contains("/chatbot") ? "active" : "")" href="/ChatBot"><i class="fa-solid fa-robot"></i><span>Trợ lý AI</span><span class="gym-ai-dot"></span></a>
+            }
+            else
+            {
+                <a class="gym-side-link @(currentPath.Contains("/profile") ? "active" : "")" href="/Profile"><i class="fa-solid fa-user"></i><span>Hồ sơ cá nhân</span></a>
+                <a class="gym-side-link @(currentPath.Contains("/checkin") ? "active" : "")" href="/CheckIn"><i class="fa-solid fa-qrcode"></i><span>Check-in</span></a>
+                <a class="gym-side-link @(currentPath.Contains("/workout") ? "active" : "")" href="/Workout"><i class="fa-solid fa-dumbbell"></i><span>Bài tập & video</span></a>
+                <a class="gym-side-link @(currentPath.Contains("/certificate") ? "active" : "")" href="/Certificate"><i class="fa-solid fa-award"></i><span>Chứng nhận</span></a>
+                <a class="gym-side-link @(currentPath.Contains("/chatbot") ? "active" : "")" href="/ChatBot"><i class="fa-solid fa-robot"></i><span>AI Coach</span><span class="gym-ai-dot"></span></a>
+            }
+        </nav>
+        <div class="gym-sidebar-bottom">
+            <div class="gym-sidebar-status"><span></span><div><strong>Hệ thống hoạt động</strong><small>5TL Gym Management</small></div></div>
+            <a class="gym-side-link gym-logout" href="/Account/Logout"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Đăng xuất</span></a>
+        </div>
+    </aside>
+}
+<div class="gym-app-main @(isLoggedIn ? "with-sidebar" : "")">
+    <header class="gym-topbar">
+        <div class="gym-topbar-left">
+            @if (isLoggedIn)
+            {
+                <button class="gym-mobile-menu" type="button" id="sidebarToggle" aria-label="Mở menu"><i class="fa-solid fa-bars"></i></button>
+                <div class="gym-breadcrumb"><span>5TL GYM</span><i class="fa-solid fa-chevron-right"></i><strong>@pageTitle</strong></div>
+            }
+            else
+            {
+                <a class="gym-public-brand" asp-controller="Home" asp-action="Index"><span class="gym-brand-mark"><i class="fa-solid fa-dumbbell"></i></span><strong>5TL <em>GYM</em></strong></a>
+            }
+        </div>
+        @if (isLoggedIn)
+        {
+            <div class="gym-topbar-right">
+                <span class="gym-topbar-date"><i class="fa-regular fa-calendar"></i> @DateTime.Now.ToString("dd/MM/yyyy")</span>
+                <div class="dropdown">
+                    <button class="gym-account-button dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="gym-avatar">@((string.IsNullOrWhiteSpace(fullName) ? "U" : fullName.Substring(0, 1)).ToUpperInvariant())</span>
+                        <span class="gym-account-meta"><strong>@fullName</strong><small>@(role == "Admin" ? "Quản trị viên" : role == "PT" ? "Huấn luyện viên" : "Hội viên")</small></span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end gym-account-menu">
+                        @if (role == "Member") { <li><a class="dropdown-item" href="/Profile"><i class="fa-regular fa-user"></i> Hồ sơ cá nhân</a></li> }
+                        <li><a class="dropdown-item text-danger" href="/Account/Logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Đăng xuất</a></li>
+                    </ul>
+                </div>
+            </div>
+        }
+        else
+        {
+            <nav class="gym-public-nav">
+                <a href="/#services">Dịch vụ</a><a href="/#packages">Gói tập</a><a href="/#trainers">Đội ngũ PT</a>
+                <a class="gym-public-login" href="/Account/Login"><i class="fa-solid fa-arrow-right-to-bracket"></i> Đăng nhập</a>
+            </nav>
+        }
+    </header>
+    <main class="gym-content">
+        @RenderBody()
+    </main>
+    @if (!isLoggedIn && isHome)
+    {
+        <footer class="gym-public-footer"><span>© @DateTime.Now.Year 5TL GYM</span><span>Rèn luyện hôm nay · Bứt phá ngày mai</span></footer>
+    }
+</div>
+<script src="~/lib/jquery/jquery.min.js"></script>
+<script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+<script src="~/js/gym-v2-premium.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,154 @@
+@model IEnumerable<GymAI.Models.Workout>
+
+@{
+    ViewData["Title"] = "Thư Viện Bài Tập & Video Hướng Dẫn – 5TL Gym";
+    string selectedGroup = (string)(ViewBag.SelectedGroup ?? "Tất cả");
+    string searchKeyword = (string)(ViewBag.SearchKeyword ?? "");
+}
+
+<div class="container-fluid py-4">
+
+    <!-- Header -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div>
+            <h2 class="text-white fw-bold mb-1 d-flex align-items-center gap-2">
+                <i class="fa-solid fa-dumbbell text-info"></i>
+                Thư Viện Bài Tập & Video Kỹ Thuật AI
+            </h2>
+            <p class="text-white-50 mb-0">Hơn 50+ bài tập chuẩn khoa học có video hướng dẫn chi tiết từng góc khớp</p>
+        </div>
+    </div>
+
+    <!-- Filter & Search Bar (Dropdown theo nhóm cơ + Ô tìm kiếm) -->
+    <div class="card bg-dark border border-secondary border-opacity-25 rounded-4 p-3 shadow mb-4">
+        <form method="get" asp-action="Index" class="row g-3 align-items-center">
+            
+            <!-- Dropdown nhóm cơ -->
+            <div class="col-md-4">
+                <label class="form-label text-white-50 small mb-1">
+                    <i class="fa-solid fa-layer-group text-info me-1"></i> Lọc theo nhóm cơ:
+                </label>
+                <select name="group" class="form-select bg-secondary text-white border-0 fw-semibold" onchange="this.form.submit()">
+                    <option value="Tất cả" selected="@(selectedGroup == "Tất cả")">🏋️ Tất cả nhóm cơ</option>
+                    <option value="Ngực" selected="@(selectedGroup == "Ngực")">💪 Cơ Ngực (Chest)</option>
+                    <option value="Lưng" selected="@(selectedGroup == "Lưng")">🔙 Cơ Lưng & Xô (Back)</option>
+                    <option value="Chân" selected="@(selectedGroup == "Chân")">🦵 Cơ Đùi & Mông (Legs)</option>
+                    <option value="Vai" selected="@(selectedGroup == "Vai")">🥋 Cơ Vai (Shoulders)</option>
+                    <option value="Tay" selected="@(selectedGroup == "Tay")">💥 Cơ Tay (Biceps & Triceps)</option>
+                    <option value="Bụng" selected="@(selectedGroup == "Bụng")">🎯 Cơ Bụng & Lõi (Abs / Core)</option>
+                </select>
+            </div>
+
+            <!-- Ô tìm kiếm theo tên -->
+            <div class="col-md-6">
+                <label class="form-label text-white-50 small mb-1">
+                    <i class="fa-solid fa-magnifying-glass text-info me-1"></i> Tìm tên bài tập hoặc kỹ thuật:
+                </label>
+                <div class="input-group">
+                    <input type="text"
+                           name="search"
+                           value="@searchKeyword"
+                           class="form-control bg-secondary text-white border-0"
+                           placeholder="Nhập tên bài tập (VD: Bench Press, Squat, Plank)..." />
+                    <button class="btn btn-info text-dark fw-bold px-3" type="submit">
+                        <i class="fa-solid fa-search me-1"></i> Tìm kiếm
+                    </button>
+                </div>
+            </div>
+
+            <!-- Nút reset -->
+            <div class="col-md-2 text-md-end mt-md-4">
+                <a href="/Workout" class="btn btn-outline-light w-100">
+                    <i class="fa-solid fa-rotate-left me-1"></i> Đặt lại
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- Quick Pill Badges for instant filtering -->
+    <div class="d-flex flex-wrap gap-2 mb-4">
+        @{
+            string[] groups = { "Tất cả", "Ngực", "Lưng", "Chân", "Vai", "Tay", "Bụng" };
+            foreach (var g in groups)
+            {
+                <a href="/Workout?group=@g"
+                   class="btn btn-sm rounded-pill px-3 py-1 @(selectedGroup == g ? "btn-info text-dark fw-bold" : "btn-outline-secondary text-white-50")">
+                    @g
+                </a>
+            }
+        }
+    </div>
+
+    <!-- Exercise Grid -->
+    <div class="row g-4">
+        @if (Model != null && Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <div class="col-md-6 col-xl-4">
+                    <div class="card bg-dark border border-secondary border-opacity-25 rounded-4 shadow h-100 overflow-hidden exercise-card">
+                        
+                        <!-- Video Embed -->
+                        <div class="ratio ratio-16x9">
+                            <iframe src="@item.VideoUrl"
+                                    title="@item.Name"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                    allowfullscreen
+                                    style="border:0;">
+                            </iframe>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="card-body p-4 d-flex flex-column">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <span class="badge bg-info bg-opacity-20 text-info border border-info">
+                                    <i class="fa-solid fa-bullseye me-1"></i> Nhóm: @item.MuscleGroup
+                                </span>
+                                <small class="text-white-50"><i class="fa-solid fa-video text-danger me-1"></i> Video HD</small>
+                            </div>
+
+                            <h5 class="fw-bold text-white mb-2">@item.Name</h5>
+                            
+                            <p class="text-white-50 small mb-3 flex-grow-1" style="line-height: 1.6;">
+                                @item.Description
+                            </p>
+
+                            <div class="pt-3 border-top border-secondary border-opacity-25 d-flex align-items-center justify-content-between">
+                                <span class="text-warning small fw-semibold">
+                                    <i class="fa-solid fa-microchip me-1"></i> PT AI Chấm Form
+                                </span>
+                                <span class="text-success small fw-bold">
+                                    <i class="fa-solid fa-check me-1"></i> Đạt chuẩn ISO
+                                </span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="card bg-dark border border-secondary border-opacity-25 rounded-4 p-5 text-center text-white-50">
+                    <i class="fa-solid fa-magnifying-glass fs-1 mb-3 text-secondary"></i>
+                    <h4>Không tìm thấy bài tập phù hợp</h4>
+                    <p class="mb-0">Thử tìm kiếm với từ khóa khác hoặc nhấn "Đặt lại" để xem toàn bộ danh mục bài tập.</p>
+                </div>
+            </div>
+        }
+    </div>
+
+</div>
+
+<style>
+    .exercise-card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .exercise-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(0, 242, 254, 0.2) !important;
+        border-color: rgba(0, 242, 254, 0.4) !important;
+    }
+</style>

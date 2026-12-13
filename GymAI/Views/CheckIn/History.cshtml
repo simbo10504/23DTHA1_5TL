@@ -1,0 +1,30 @@
+﻿@model IEnumerable<GymAI.Models.CheckIn>
+
+<h2>Lịch sử Check In</h2>
+
+<table class="table table-bordered">
+
+    <thead>
+
+        <tr>
+            <th>Hội viên</th>
+            <th>Thời gian</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MemberName</td>
+                <td>
+                    @item.CheckInTime.ToString("dd/MM/yyyy HH:mm")
+                </td>
+            </tr>
+        }
+
+    </tbody>
+
+</table>

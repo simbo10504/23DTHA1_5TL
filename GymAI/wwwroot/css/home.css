@@ -1,0 +1,1114 @@
+
+/* =========================================
+   5TL GYM AI - PREMIUM FITNESS DESIGN
+   wwwroot/css/home.css
+========================================= */
+
+:root {
+    --g-bg: #070b12;
+    --g-dark: #0b1422;
+    --g-panel: #111d30;
+    --g-cyan: #ff7a1a;
+    --g-blue: #1687ff;
+    --g-green: #39e6a5;
+    --g-text: #f5f8ff;
+    --g-muted: #a8b6ca;
+    --g-border: rgba(160, 195, 235, .16);
+}
+
+.gym-page {
+    background: var(--g-bg);
+    color: var(--g-text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    line-height: 1.7;
+    overflow: hidden;
+}
+
+.gym-page *,
+.gym-page *::before,
+.gym-page *::after {
+    box-sizing: border-box;
+}
+
+.gym-page h1,
+.gym-page h2,
+.gym-page h3,
+.gym-page h4 {
+    color: var(--g-text);
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.gym-page img {
+    display: block;
+    max-width: 100%;
+}
+
+.gym-page a {
+    text-decoration: none;
+}
+
+.gym-page .container {
+    width: min(1180px, calc(100% - 40px));
+    max-width: 1180px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* HERO */
+
+.gym-hero {
+    position: relative;
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    padding: 75px 0;
+    background:
+        radial-gradient(ellipse at 80% 40%, rgba(0, 155, 255, .17), transparent 38%),
+        linear-gradient(120deg, #070b12, #0b1a2d);
+}
+
+.gym-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .2;
+    background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 45px 45px;
+}
+
+.gym-hero-inner {
+    position: relative;
+    z-index: 1;
+}
+
+.gym-hero .row {
+    align-items: center;
+}
+
+.gym-hero .col-lg-6 {
+    width: 50%;
+}
+
+.gym-hero-tag,
+.gym-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--g-cyan);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.gym-hero-tag {
+    padding: 9px 14px;
+    border: 1px solid rgba(0,229,255,.3);
+    border-radius: 50px;
+    background: rgba(0,229,255,.06);
+}
+
+.gym-pulse,
+.gym-live-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    display: inline-block;
+    border-radius: 50%;
+    background: var(--g-green);
+    box-shadow: 0 0 12px var(--g-green);
+}
+
+.gym-hero-h1 {
+    margin: 27px 0 22px;
+    font-family: "Bebas Neue", Impact, sans-serif;
+    font-size: clamp(64px, 7vw, 106px);
+    font-weight: 400 !important;
+    line-height: .91 !important;
+    letter-spacing: 1px;
+}
+
+.gym-accent-cyan {
+    color: var(--g-cyan) !important;
+}
+
+.gym-outline-text {
+    color: transparent !important;
+    -webkit-text-stroke: 1.5px white;
+}
+
+.gym-hero-desc {
+    max-width: 550px;
+    color: #bac6d7;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.gym-hero-actions,
+.gym-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 13px;
+}
+
+/* BUTTONS */
+
+.gym-btn {
+    min-height: 46px;
+    padding: 12px 20px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    transition: all .25s ease;
+}
+
+.gym-btn:hover {
+    transform: translateY(-3px);
+}
+
+.gym-btn:focus-visible {
+    outline: 3px solid rgba(0,229,255,.5);
+    outline-offset: 3px;
+}
+
+.gym-btn-lg {
+    min-height: 54px;
+    padding: 15px 25px;
+    font-size: 14px;
+}
+
+.gym-btn-primary,
+.gym-btn-cyan {
+    color: #03121c !important;
+    background: linear-gradient(120deg, #00e5ff, #ff9a45);
+    box-shadow: 0 8px 25px rgba(0,180,255,.2);
+}
+
+.gym-btn-ghost,
+.gym-btn-outline {
+    color: white !important;
+    border-color: rgba(255,255,255,.24);
+    background: rgba(255,255,255,.04);
+}
+
+.gym-btn-ghost:hover,
+.gym-btn-outline:hover {
+    border-color: var(--g-cyan);
+    background: rgba(0,229,255,.1);
+}
+
+.gym-hero-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px 18px;
+    margin-top: 28px;
+}
+
+.gym-trust-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #aebbd0;
+    font-size: 11px;
+}
+
+.gym-trust-item i {
+    color: var(--g-cyan);
+}
+
+/* HERO IMAGE */
+
+.gym-hero-visual {
+    position: relative;
+    max-width: 540px;
+    margin-left: auto;
+    padding: 15px 15px 20px 20px;
+}
+
+.gym-hero-img-wrap {
+    height: 485px;
+    overflow: hidden;
+    border: 1px solid rgba(0,229,255,.35);
+    border-radius: 25px 25px 85px 25px;
+    box-shadow: 0 25px 65px rgba(0,0,0,.45);
+}
+
+.gym-hero-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gym-float-card {
+    position: absolute;
+    z-index: 2;
+    min-width: 150px;
+    padding: 15px;
+    border: 1px solid rgba(255,255,255,.16);
+    border-radius: 14px;
+    background: rgba(12,25,43,.92);
+    box-shadow: 0 15px 35px rgba(0,0,0,.3);
+    backdrop-filter: blur(12px);
+}
+
+.gym-float-card.card-a {
+    top: 65px;
+    left: -25px;
+}
+
+.gym-float-card.card-b {
+    right: -10px;
+    bottom: 45px;
+}
+
+.gym-float-card-label {
+    color: #b9c6d6;
+    font-size: 10px;
+}
+
+.gym-float-card-val {
+    color: white;
+    font-size: 27px;
+    font-weight: 900;
+}
+
+.gym-float-card-sub {
+    color: var(--g-cyan);
+    font-size: 11px;
+}
+
+/* STATISTICS */
+
+.gym-stats-bar {
+    border-top: 1px solid rgba(0,229,255,.2);
+    border-bottom: 1px solid var(--g-border);
+    background: #0c1523;
+}
+
+.gym-stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.gym-stat-cell {
+    padding: 27px 12px;
+    text-align: center;
+    border-right: 1px solid var(--g-border);
+}
+
+.gym-stat-cell:last-child {
+    border-right: none;
+}
+
+.gym-stat-num {
+    color: white;
+    font-size: 34px;
+    font-weight: 900;
+    line-height: 1.25;
+}
+
+.gym-num-accent {
+    color: var(--g-cyan);
+}
+
+.gym-stat-label {
+    color: #9cabc0;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+/* SECTIONS */
+
+.gym-section {
+    position: relative;
+    padding: 100px 0;
+}
+
+.gym-section-dark {
+    background: #0a111d;
+}
+
+.gym-section-black {
+    background: #070b12;
+}
+
+.gym-section-title {
+    margin-bottom: 20px;
+    font-size: clamp(36px, 4vw, 60px);
+    letter-spacing: -1.5px;
+}
+
+.gym-section-sub {
+    max-width: 680px;
+    color: var(--g-muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.gym-section-label {
+    max-width: 750px;
+    margin: 0 auto 45px;
+}
+
+.gym-section-label .gym-section-sub {
+    margin: auto;
+}
+
+/* ABOUT */
+
+.gym-about-img {
+    position: relative;
+    max-width: 470px;
+    margin: auto;
+}
+
+.gym-about-img img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 20px 65px 20px 20px;
+}
+
+.gym-about-img-badge {
+    position: absolute;
+    right: -15px;
+    bottom: 25px;
+    padding: 17px 22px;
+    border: 1px solid rgba(0,229,255,.3);
+    border-radius: 12px;
+    background: #11233b;
+    box-shadow: 0 15px 35px rgba(0,0,0,.3);
+}
+
+.gym-about-img-badge .num {
+    color: var(--g-cyan);
+    font-size: 29px;
+    font-weight: 900;
+}
+
+.gym-about-img-badge .lbl {
+    color: #b8c7d9;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.gym-feature-list {
+    display: grid;
+    gap: 14px;
+    margin: 25px 0;
+    padding: 0;
+    list-style: none;
+}
+
+.gym-feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: #c2cedd;
+    font-size: 13px;
+}
+
+.gym-check-icon {
+    width: 23px;
+    height: 23px;
+    flex: 0 0 23px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--g-cyan);
+    background: rgba(0,229,255,.1);
+}
+
+/* AI */
+
+.gym-ai-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.gym-ai-card {
+    min-height: 220px;
+    padding: 24px;
+    border: 1px solid var(--g-border);
+    border-radius: 17px;
+    background: linear-gradient(145deg, #14233a, #0c1422);
+    transition: .25s ease;
+}
+
+.gym-ai-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--g-cyan);
+}
+
+.gym-ai-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 17px;
+    border-radius: 12px;
+    font-size: 19px;
+}
+
+.gym-ai-icon.blue {
+    color: #60a5fa;
+    background: rgba(96,165,250,.12);
+}
+
+.gym-ai-icon.cyan {
+    color: var(--g-cyan);
+    background: rgba(0,229,255,.1);
+}
+
+.gym-ai-icon.violet {
+    color: #ad9cff;
+    background: rgba(155,140,255,.12);
+}
+
+.gym-ai-icon.green {
+    color: var(--g-green);
+    background: rgba(57,230,165,.1);
+}
+
+.gym-ai-card h4 {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.gym-ai-card p {
+    color: #a5b4c8;
+    font-size: 12px;
+    line-height: 1.85;
+}
+
+.gym-ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.gym-ai-badge.live {
+    color: var(--g-green);
+    background: rgba(57,230,165,.1);
+}
+
+/* SYSTEM OVERVIEW */
+
+.gym-ai-visual-wrap {
+    padding: 28px;
+    border: 1px solid var(--g-border);
+    border-radius: 20px;
+    background: #101c2e;
+}
+
+.gym-ai-visual-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.gym-ai-visual-header .gym-live-dot {
+    margin-left: auto;
+}
+
+.gym-ai-metric-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.gym-ai-metric-box {
+    padding: 15px;
+    border: 1px solid var(--g-border);
+    border-radius: 10px;
+    background: rgba(255,255,255,.025);
+}
+
+.gym-ai-metric-box .val {
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.gym-ai-metric-box .lbl {
+    color: #9eacc0;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.gym-ai-progress {
+    display: grid;
+    gap: 20px;
+}
+
+.gym-ai-progress-row {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr auto;
+    align-items: center;
+    gap: 12px;
+    color: #b9c6d6;
+    font-size: 11px;
+}
+
+.gym-ai-progress-bar {
+    height: 7px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #26344a;
+}
+
+.gym-ai-progress-fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #e95708, var(--g-cyan));
+}
+
+/* PROGRAMS */
+
+.gym-programs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.gym-prog-card {
+    position: relative;
+    min-height: 420px;
+    overflow: hidden;
+    border: 1px solid var(--g-border);
+    border-radius: 18px;
+    background: #142238;
+}
+
+.gym-prog-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.gym-prog-card:hover img {
+    transform: scale(1.06);
+}
+
+.gym-prog-card::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: linear-gradient(180deg, transparent 15%, rgba(0,0,0,.9) 100%);
+}
+
+.gym-prog-overlay {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 25px;
+}
+
+.gym-prog-tag {
+    display: inline-block;
+    padding: 6px 10px;
+    margin-bottom: 12px;
+    border-radius: 5px;
+    color: var(--g-cyan);
+    background: rgba(0,0,0,.55);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.gym-prog-title {
+    color: white;
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.gym-prog-desc {
+    margin: 8px 0 0;
+    color: #cbd5e1;
+    font-size: 12px;
+}
+
+/* PROMOTIONS */
+
+.gym-promo-strip {
+    padding: 42px 0;
+    border-top: 1px solid rgba(0,229,255,.2);
+    border-bottom: 1px solid rgba(0,229,255,.2);
+    background: linear-gradient(110deg, #11243b, #091321);
+}
+
+.gym-promo-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.gym-promo-copy {
+    max-width: 750px;
+}
+
+.gym-promo-copy h2 {
+    color: white;
+    font-size: 28px;
+    font-weight: 900;
+}
+
+.gym-promo-copy p {
+    color: var(--g-muted);
+    font-size: 13px;
+}
+
+/* PACKAGES */
+
+.gym-pkg-grid {
+    display: grid;
+    align-items: stretch;
+    gap: 22px;
+}
+
+.gym-pkg-grid-1 {
+    grid-template-columns: minmax(0, 420px);
+    justify-content: center;
+}
+
+.gym-pkg-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gym-pkg-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.gym-pkg-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+    padding: 28px;
+    border: 1px solid var(--g-border);
+    border-radius: 18px;
+    background: linear-gradient(145deg, #142238, #0c1422);
+    transition: .25s ease;
+}
+
+.gym-pkg-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--g-cyan);
+}
+
+.gym-pkg-featured {
+    border-color: var(--g-cyan);
+    background: linear-gradient(145deg, #18344c, #101b2b);
+    box-shadow: 0 18px 45px rgba(0,180,255,.1);
+}
+
+.gym-pkg-badge {
+    align-self: flex-start;
+    margin: -28px -28px 0;
+    padding: 8px 18px;
+    border-radius: 0 0 10px 0;
+    color: #04121c;
+    background: var(--g-cyan);
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.gym-pkg-name {
+    margin-bottom: 8px;
+    font-size: 20px;
+}
+
+.gym-pkg-duration,
+.gym-pkg-per {
+    color: #a2b1c4;
+    font-size: 12px;
+}
+
+.gym-pkg-price {
+    color: white;
+    font-size: clamp(28px, 3vw, 37px);
+    font-weight: 900;
+    overflow-wrap: anywhere;
+}
+
+.gym-pkg-currency {
+    color: var(--g-cyan);
+}
+
+.gym-pkg-promo {
+    padding: 10px;
+    border-radius: 8px;
+    color: var(--g-green);
+    background: rgba(57,230,165,.08);
+    font-size: 11px;
+}
+
+.gym-pkg-note {
+    color: #aab8cb;
+    font-size: 12px;
+}
+
+.gym-pkg-card > .gym-btn {
+    margin-top: auto;
+}
+
+/* TRAINERS */
+
+.gym-trainer-card {
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--g-border);
+    border-radius: 16px;
+    background: #111d30;
+    transition: .25s ease;
+}
+
+.gym-trainer-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--g-cyan);
+}
+
+.gym-trainer-avatar {
+    height: 215px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #1b3652, #0d1728);
+}
+
+.gym-trainer-body {
+    padding: 20px;
+}
+
+.gym-trainer-name {
+    font-size: 17px;
+}
+
+.gym-trainer-spec {
+    color: var(--g-cyan);
+    font-size: 11px;
+}
+
+.gym-trainer-exp {
+    margin-top: 9px;
+    color: #a5b4c8;
+    font-size: 11px;
+}
+
+.gym-demo-tag {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 4px 8px;
+    border-radius: 5px;
+    color: #f4d18b;
+    background: rgba(244,209,139,.1);
+    font-size: 10px;
+}
+
+/* FEEDBACK */
+
+.gym-testi-card {
+    height: 100%;
+    padding: 25px;
+    border: 1px solid var(--g-border);
+    border-radius: 16px;
+    background: #111d30;
+}
+
+.gym-testi-stars {
+    margin-bottom: 15px;
+    color: #ffcc66;
+    letter-spacing: 3px;
+}
+
+.gym-testi-quote {
+    min-height: 110px;
+    color: #bdc9d8;
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.9;
+}
+
+.gym-testi-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 17px;
+    border-top: 1px solid var(--g-border);
+}
+
+.gym-testi-avatar {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 42px;
+    border-radius: 50%;
+    color: white;
+    font-weight: 900;
+}
+
+.gym-testi-name {
+    color: white;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.gym-testi-role {
+    color: #91a0b4;
+    font-size: 10px;
+}
+
+.gym-demo-notice {
+    margin-top: 20px;
+    color: #8f9eb2;
+    font-size: 11px;
+    font-style: italic;
+    text-align: center;
+}
+
+/* CTA */
+
+.gym-cta-section {
+    position: relative;
+    padding: 100px 0;
+    overflow: hidden;
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 100%, rgba(0,160,255,.2), transparent 60%),
+        #0c1728;
+}
+
+.gym-cta-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.gym-cta-h2 {
+    margin: 15px 0 20px;
+    font-family: "Bebas Neue", Impact, sans-serif;
+    font-size: clamp(50px, 6vw, 85px);
+    font-weight: 400 !important;
+    line-height: 1 !important;
+}
+
+.gym-cta-desc {
+    max-width: 650px;
+    color: #b5c2d4;
+    font-size: 14px;
+}
+
+.gym-cta-actions {
+    justify-content: center;
+}
+
+/* REVEAL */
+
+.gym-reveal {
+    opacity: 1;
+    transform: none;
+}
+
+.gym-reveal.gym-visible {
+    animation: gym-fade-in .6s ease both;
+}
+
+.gym-reveal-left.gym-visible {
+    animation-name: gym-slide-in;
+}
+
+.gym-delay-1.gym-visible { animation-delay: .1s; }
+.gym-delay-2.gym-visible { animation-delay: .2s; }
+.gym-delay-3.gym-visible { animation-delay: .3s; }
+
+@keyframes gym-fade-in {
+    from { opacity: .4; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gym-slide-in {
+    from { opacity: .4; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* BOOTSTRAP FALLBACK */
+
+.gym-page .row {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.gym-page .row > * {
+    min-width: 0;
+}
+
+.gym-page .col-12 { width: 100%; }
+.gym-page .col-6 { width: 50%; }
+
+.gym-page .text-center { text-align: center; }
+.gym-page .mx-auto { margin-left: auto; margin-right: auto; }
+.gym-page .mt-4 { margin-top: 1.5rem; }
+.gym-page .mt-5 { margin-top: 3rem; }
+.gym-page .d-flex { display: flex; }
+.gym-page .flex-wrap { flex-wrap: wrap; }
+.gym-page .gap-3 { gap: 1rem; }
+.gym-page .align-items-center { align-items: center; }
+.gym-page .justify-content-center { justify-content: center; }
+.gym-page .h-100 { height: 100%; }
+.gym-page .w-100 { width: 100%; }
+
+@media (min-width: 768px) {
+    .gym-page .col-md-3 { width: 25%; }
+    .gym-page .col-md-4 { width: 33.333%; }
+    .gym-page .col-md-6 { width: 50%; }
+}
+
+@media (min-width: 992px) {
+    .gym-page .col-lg-2 { width: 16.6667%; }
+    .gym-page .col-lg-3 { width: 25%; }
+    .gym-page .col-lg-4 { width: 33.3333%; }
+    .gym-page .col-lg-5 { width: 41.6667%; }
+    .gym-page .col-lg-6 { width: 50%; }
+    .gym-page .col-lg-7 { width: 58.3333%; }
+
+    .gym-page .d-none.d-lg-block { display: block; }
+}
+
+@media (max-width: 991px) {
+    .gym-hero {
+        min-height: auto;
+        padding: 70px 0;
+    }
+
+    .gym-hero .col-lg-6 {
+        width: 100%;
+    }
+
+    .gym-hero-visual {
+        display: none;
+    }
+
+    .gym-programs-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gym-pkg-grid-3,
+    .gym-pkg-grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+    .gym-section {
+        padding: 65px 0;
+    }
+
+    .gym-hero {
+        padding: 55px 0;
+    }
+
+    .gym-hero-h1 {
+        font-size: clamp(54px, 15vw, 76px);
+    }
+
+    .gym-hero-desc {
+        font-size: 14px;
+    }
+
+    .gym-stat-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gym-stat-cell:nth-child(3) {
+        border-top: 1px solid var(--g-border);
+    }
+
+    .gym-stat-cell:nth-child(4) {
+        border-top: 1px solid var(--g-border);
+        border-right: none;
+    }
+
+    .gym-section-title {
+        font-size: 36px;
+    }
+
+    .gym-ai-grid,
+    .gym-programs-grid,
+    .gym-pkg-grid-1,
+    .gym-pkg-grid-2,
+    .gym-pkg-grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .gym-prog-card {
+        min-height: 360px;
+    }
+
+    .gym-promo-inner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .gym-cta-section {
+        padding: 65px 0;
+    }
+
+    .gym-cta-actions,
+    .gym-cta-actions .gym-btn {
+        width: 100%;
+    }
+
+    .gym-ai-progress-row {
+        grid-template-columns: 1fr;
+    }
+
+    .gym-ai-progress-row > span:last-child {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gym-page *,
+    .gym-page *::before,
+    .gym-page *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

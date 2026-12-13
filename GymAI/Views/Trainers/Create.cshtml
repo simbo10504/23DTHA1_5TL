@@ -1,0 +1,203 @@
+﻿@model GymAI.Models.Trainer
+
+@{
+    ViewData["Title"] = "Thêm PT";
+}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-6">
+
+            <div class="card shadow-lg border-0">
+
+                <div class="card-header bg-danger text-white">
+
+                    <h2>
+
+                        👨‍🏫 Thêm PT
+
+                    </h2>
+
+                </div>
+
+                <div class="card-body">
+
+                    <form asp-action="Create">
+
+                        <div class="mb-3">
+
+                            <label asp-for="FullName"></label>
+
+                            <input asp-for="FullName"
+                                   class="form-control" />
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="Phone"></label>
+
+                            <input asp-for="Phone"
+                                   class="form-control" />
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="Specialty"></label>
+
+                            <input asp-for="Specialty"
+                                   class="form-control" />
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label asp-for="Experience"></label>
+
+                            <input asp-for="Experience"
+                                   class="form-control" />
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+
+                                Giá thuê PT
+
+                            </label>
+
+                            <div class="mb-3">
+
+                                <label class="form-label">
+
+                                    Chọn gói PT
+
+                                </label>
+
+                                <select id="packageSelect"
+                                        asp-for="PTPackage"
+                                        class="form-control">
+
+                                    <option value="">
+                                        -- Chọn gói --
+                                    </option>
+
+                                    <option value="3 tháng">
+                                        Gói 3 tháng
+                                    </option>
+
+                                    <option value="6 tháng">
+                                        Gói 6 tháng
+                                    </option>
+
+                                    <option value="12 tháng">
+                                        Gói 12 tháng
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label asp-for="Price"></label>
+
+                                <input asp-for="Price"
+                                       id="priceInput"
+                                       class="form-control"
+                                       readonly />
+
+                            </div>
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-danger w-100">
+
+                            Thêm PT
+
+                        </button>
+
+                        <div class="card mt-4">
+
+                            <div class="card-header bg-primary text-white">
+
+                                <h5>Tài khoản đăng nhập PT</h5>
+
+                            </div>
+
+                            <div class="card-body">
+
+                                <div class="mb-3">
+
+                                    <label>Tên đăng nhập</label>
+
+                                    <input name="username"
+                                           class="form-control" />
+
+                                </div>
+
+                                <div class="mb-3">
+
+                                    <label>Mật khẩu</label>
+
+                                    <input name="password"
+                                           type="password"
+                                           class="form-control" />
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts{
+
+    <script>
+
+        const packageSelect =
+            document.getElementById("packageSelect");
+
+        const priceInput =
+            document.getElementById("priceInput");
+
+        packageSelect.addEventListener("change", function () {
+
+            if (this.value === "3 tháng")
+            {
+                priceInput.value = "1.000.000 VNĐ";
+            }
+            else if (this.value === "6 tháng")
+            {
+                priceInput.value = "2.000.000 VNĐ";
+            }
+            else if (this.value === "12 tháng")
+            {
+                priceInput.value = "3.000.000 VNĐ";
+            }
+            else
+            {
+                priceInput.value = "";
+            }
+
+        });
+
+    </script>
+
+}   

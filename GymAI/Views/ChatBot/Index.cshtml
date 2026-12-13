@@ -1,0 +1,308 @@
+@{
+    ViewData["Title"] = "5TL AI Assistant – Trợ Lý Trí Tuệ Nhân Tạo";
+    var userRole = (string)(ViewBag.UserRole ?? "Member");
+    var userFullName = (string)(ViewBag.UserFullName ?? "Bạn");
+}
+
+<div class="chatbot-container container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-9 col-xl-8">
+
+            <!-- Chatbot Header Card -->
+            <div class="chatbot-header d-flex align-items-center justify-content-between p-3 mb-3 rounded-4 shadow">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="chatbot-avatar-pulse">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div>
+                        <h4 class="mb-0 text-white fw-bold d-flex align-items-center gap-2">
+                            5TL AI Intelligence
+                            <span class="badge bg-info text-dark" style="font-size:11px;">v5.0 Active</span>
+                        </h4>
+                        <small class="text-white-50">
+                            @if (userRole == "Admin")
+                            {
+                                <span><i class="fa-solid fa-shield-halved text-warning me-1"></i> Trợ lý Điều hành & Báo cáo Quản trị cho <strong>@userFullName</strong></span>
+                            }
+                            else if (userRole == "PT")
+                            {
+                                <span><i class="fa-solid fa-user-tie text-success me-1"></i> Trợ lý Chuyên môn Thể hình & Dinh dưỡng cho <strong>@userFullName</strong></span>
+                            }
+                            else
+                            {
+                                <span><i class="fa-solid fa-dumbbell text-info me-1"></i> Huấn luyện viên AI Cá nhân cho <strong>@userFullName</strong></span>
+                            }
+                        </small>
+                    </div>
+                </div>
+
+                <div class="d-none d-sm-block text-end">
+                    <span class="online-indicator"></span>
+                    <span class="text-success" style="font-size:12px;font-weight:600;">AI Sẵn sàng</span>
+                </div>
+            </div>
+
+            <!-- Chat Window -->
+            <div class="chat-window-card rounded-4 p-4 shadow mb-3">
+
+                <!-- Welcome Message from AI -->
+                <div class="chat-bubble chat-bubble-ai mb-4">
+                    <div class="bubble-header d-flex align-items-center gap-2 mb-2">
+                        <i class="fa-solid fa-brain text-info"></i>
+                        <strong class="text-info">5TL AI System</strong>
+                        <span class="bubble-time">Vừa xong</span>
+                    </div>
+                    <div class="bubble-body">
+                        @if (userRole == "Admin")
+                        {
+                            <p class="mb-2">Chào Quản trị viên <strong>@userFullName</strong>! Tôi có quyền truy cập trực tiếp vào cơ sở dữ liệu thời gian thực của hệ thống phòng tập 5TL Gym.</p>
+                            <p class="mb-0">Bạn có thể hỏi tôi bất kỳ thông tin nào về <strong>Học viên, Doanh thu các chu kỳ tháng/quý, Đội ngũ PT, Tình trạng máy móc hoặc Chứng nhận chờ duyệt</strong>.</p>
+                        }
+                        else if (userRole == "PT")
+                        {
+                            <p class="mb-2">Chào Huấn luyện viên <strong>@userFullName</strong>! Tôi là trợ lý hỗ trợ xây dựng giáo án, tính toán Macro dinh dưỡng và phân tích chỉ số thể hình học viên.</p>
+                            <p class="mb-0">Hãy hỏi tôi về <strong>Thực đơn dinh dưỡng, Cách sửa lỗi form động tác, Lịch tập chuyên biệt hoặc Thông tin học viên bạn đang phụ trách</strong>.</p>
+                        }
+                        else
+                        {
+                            <p class="mb-2">Chào bạn <strong>@userFullName</strong>! Tôi là HLV AI của bạn tại 5TL Gym.</p>
+                            <p class="mb-0">Tôi sẵn sàng tư vấn cho bạn <strong>Chế độ ăn tăng cơ / giảm mỡ, Hướng dẫn bài tập đúng kỹ thuật, Giải thích chỉ số InBody và Hướng dẫn check-in</strong>.</p>
+                        }
+                    </div>
+                </div>
+
+                <!-- Display Last Exchange if available -->
+                @if (ViewBag.Message != null)
+                {
+                    <!-- User Message -->
+                    <div class="chat-bubble chat-bubble-user mb-3 ms-auto">
+                        <div class="bubble-header d-flex align-items-center justify-content-end gap-2 mb-1">
+                            <span class="bubble-time">Bạn vừa hỏi</span>
+                            <strong class="text-white">@userFullName</strong>
+                            <i class="fa-solid fa-user-circle"></i>
+                        </div>
+                        <div class="bubble-body">
+                            @ViewBag.Message
+                        </div>
+                    </div>
+
+                    <!-- AI Response -->
+                    <div class="chat-bubble chat-bubble-ai mb-3">
+                        <div class="bubble-header d-flex align-items-center gap-2 mb-2">
+                            <i class="fa-solid fa-robot text-info"></i>
+                            <strong class="text-info">5TL AI Intelligence</strong>
+                            <span class="bubble-time">Phản hồi tức thì</span>
+                        </div>
+                        <div class="bubble-body reply-formatted">
+                            @Html.Raw(ViewBag.Reply.ToString().Replace("\n", "<br/>").Replace("**", "<strong>").Replace("**", "</strong>"))
+                        </div>
+                    </div>
+                }
+
+                <!-- Quick Suggested Prompt Pills (Customized by Role) -->
+                <div class="mt-4 pt-3 border-top border-secondary border-opacity-25">
+                    <small class="text-white-50 d-block mb-2 fw-semibold" style="font-size:12px;">
+                        <i class="fa-solid fa-bolt text-warning me-1"></i> Câu hỏi gợi ý nhanh theo vai trò của bạn:
+                    </small>
+
+                    <div class="d-flex flex-wrap gap-2">
+                        @if (userRole == "Admin")
+                        {
+                            <button type="button" class="btn-prompt-pill" onclick="sendPrompt('Có bao nhiêu học viên trong hệ thống?')">
+                                📊 Có bao nhiêu học viên?
+                            </button>
+                            <button type="button" class="btn-prompt-pill" onclick="sendPrompt('Báo cáo doanh thu tháng này và quý này')">
+                                💰 Doanh thu tháng & quý này
+                            </button>
+                            <button type="button" class="btn-prompt-pill" onclick="sendPrompt('Tình trạng chứng nhận đang chờ duyệt')">
+                                🏆 Chứng nhận chờ duyệt
+                            </button>
+                            <button type="button" class="btn-prompt-pill" onclick="sendPrompt('Tình trạng thiết bị dụng cụ')">
+                                ⚙️ Tình trạng máy móc thiết bị
+                            </button>
+                            <button type="button" class="btn-prompt-pill" onclick="sendPrompt('Thống kê lượt check-in hôm nay')">
+                                📍 Lượt check-in hôm nay
+                            </button>
+                        }
+                        else if (userRole == "PT")
+                        {
+                            <button type="button" class="btn-prompt-pill" onclick="sendPrompt('Tư vấn dinh dưỡng và macro tăng cơ')">
+                                🥗 Tính toán Macro & Calo tăng cơ
+                            </button>
+                            <button type="button" class="btn-prompt-pill" onclick="sendPrompt('Lên giáo án tập 4 buổi một tuần')">
+                                📋 Giáo án tập Push-Pull-Legs
+                            </button>
+                            <button type="button" class="btn-prompt-pill" onclick="sendPrompt('Cách hướng dẫn sửa lỗi form Squat')">
+                                📐 Cách sửa lỗi form Squat & Deadlift
+                            </button>
+                            <button type="button" class="btn-prompt-pill" onclick="sendPrompt('Danh sách học viên tôi phụ trách')">
+                                👥 Học viên tôi phụ trách
+                            </button>
+                        }
+                        else
+                        {
+                            <button type="button" class="btn-prompt-pill" onclick="sendPrompt('Thực đơn giảm mỡ hiệu quả')">
+                                🔥 Thực đơn giảm mỡ khoa học
+                            </button>
+                            <button type="button" class="btn-prompt-pill" onclick="sendPrompt('Làm sao để tăng cơ ngực và tay?')">
+                                💪 Bài tập phát triển ngực & tay
+                            </button>
+                            <button type="button" class="btn-prompt-pill" onclick="sendPrompt('Chỉ số BMI và InBody bao nhiêu là chuẩn?')">
+                                📊 Chỉ số BMI chuẩn của tôi
+                            </button>
+                            <button type="button" class="btn-prompt-pill" onclick="sendPrompt('Địa chỉ các cơ sở và cách check-in')">
+                                📍 Địa chỉ cơ sở & Check-in
+                            </button>
+                        }
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Input Form -->
+            <form method="post" asp-action="Ask" id="aiChatForm">
+                <div class="chat-input-wrapper d-flex align-items-center p-2 rounded-4 shadow">
+                    <input type="text"
+                           id="messageInput"
+                           name="message"
+                           class="form-control-chat flex-grow-1"
+                           placeholder="Hỏi AI bất kỳ điều gì (nhấn Enter để gửi)..."
+                           autocomplete="off"
+                           required />
+
+                    <button class="btn-send-chat" type="submit" id="btnSend">
+                        <i class="fa-solid fa-paper-plane me-1"></i> Gửi
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+@section Styles {
+<style>
+    .chatbot-header {
+        background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95));
+        border: 1px solid rgba(0, 242, 254, 0.25);
+    }
+
+    .chatbot-avatar-pulse {
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #0284c7, #06b6d4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        color: #ffffff;
+        box-shadow: 0 0 15px rgba(0, 242, 254, 0.5);
+    }
+
+    .online-indicator {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        background: #10b981;
+        border-radius: 50%;
+        margin-right: 4px;
+        box-shadow: 0 0 8px #10b981;
+    }
+
+    .chat-window-card {
+        background: rgba(15, 23, 42, 0.9);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        min-height: 420px;
+    }
+
+    .chat-bubble {
+        max-width: 88%;
+        border-radius: 16px;
+        padding: 14px 18px;
+        font-size: 14.5px;
+        line-height: 1.6;
+    }
+
+    .chat-bubble-ai {
+        background: rgba(30, 41, 59, 0.85);
+        border: 1px solid rgba(0, 242, 254, 0.2);
+        color: #e2e8f0;
+    }
+
+    .chat-bubble-user {
+        background: linear-gradient(135deg, #0284c7, #0369a1);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .bubble-time {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-prompt-pill {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(0, 242, 254, 0.3);
+        color: #e0f2fe;
+        font-size: 12.5px;
+        font-weight: 600;
+        padding: 6px 14px;
+        border-radius: 20px;
+        transition: all 0.2s ease;
+        cursor: pointer;
+    }
+
+    .btn-prompt-pill:hover {
+        background: rgba(0, 242, 254, 0.18);
+        border-color: #ff7a1a;
+        color: #ffffff;
+        transform: translateY(-1px);
+    }
+
+    .chat-input-wrapper {
+        background: rgba(15, 23, 42, 0.95);
+        border: 1px solid rgba(0, 242, 254, 0.4);
+    }
+
+    .form-control-chat {
+        background: transparent;
+        border: none;
+        color: #ffffff;
+        padding: 10px 14px;
+        font-size: 15px;
+        outline: none;
+    }
+
+    .form-control-chat:focus {
+        outline: none;
+        color: #ffffff;
+    }
+
+    .btn-send-chat {
+        background: linear-gradient(135deg, #0284c7, #06b6d4);
+        border: none;
+        color: #ffffff;
+        font-weight: 700;
+        padding: 9px 20px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .btn-send-chat:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 14px rgba(0, 242, 254, 0.4);
+    }
+</style>
+}
+
+@section Scripts {
+<script>
+    function sendPrompt(text) {
+        const input = document.getElementById('messageInput');
+        input.value = text;
+        document.getElementById('aiChatForm').submit();
+    }
+</script>
+}

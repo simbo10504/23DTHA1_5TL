@@ -1,0 +1,190 @@
+@model IEnumerable<GymAI.Models.Equipment>
+
+@{
+    ViewData["Title"] = "Quản Lý Thiết Bị & Dụng Cụ – 5TL Gym";
+}
+
+<div class="container-fluid py-4">
+
+    <!-- Header & Action -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div>
+            <h2 class="text-white fw-bold mb-1 d-flex align-items-center gap-2">
+                <i class="fa-solid fa-dumbbell text-warning"></i>
+                Quản Lý Thiết Bị & Dụng Cụ Tập Luyện
+            </h2>
+            <p class="text-white-50 mb-0">Theo dõi số lượng, vị trí khu vực và tình trạng bảo trì máy tập công nghệ AI</p>
+        </div>
+
+        <button type="button" class="btn btn-warning fw-bold text-dark px-3 py-2 rounded-3 shadow" data-bs-toggle="modal" data-bs-target="#addEquipmentModal">
+            <i class="fa-solid fa-plus me-1"></i> Thêm Thiết Bị Mới
+        </button>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show rounded-3 shadow mb-4" role="alert">
+            <i class="fa-solid fa-circle-check me-2"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Equipment List Table -->
+    <div class="card bg-dark border border-secondary border-opacity-25 rounded-4 p-4 shadow">
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+                <thead class="text-white-50">
+                    <tr>
+                        <th>Tên thiết bị / Máy móc</th>
+                        <th>Phân loại</th>
+                        <th>Số lượng</th>
+                        <th>Khu vực / Cơ sở</th>
+                        <th>Tình trạng</th>
+                        <th>Bảo trì gần nhất</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <strong class="text-white d-block">@item.Name</strong>
+                                    <small class="text-white-50">Mã thiết bị: #EQ-@item.Id.ToString("D3")</small>
+                                </td>
+                                <td>
+                                    <span class="badge bg-secondary">@item.Category</span>
+                                </td>
+                                <td>
+                                    <span class="fw-bold text-info">@item.Quantity máy</span>
+                                </td>
+                                <td>
+                                    <i class="fa-solid fa-location-dot text-danger me-1"></i>
+                                    @(item.Location ?? "Khu tập luyện chung")
+                                </td>
+                                <td>
+                                    @if (item.Status.Contains("tốt") || item.Status.Contains("Hoạt động"))
+                                    {
+                                        <span class="badge bg-success bg-opacity-25 text-success border border-success">
+                                            <i class="fa-solid fa-circle-check me-1"></i> @item.Status
+                                        </span>
+                                    }
+                                    else if (item.Status.Contains("bảo trì") || item.Status.Contains("bảo dưỡng"))
+                                    {
+                                        <span class="badge bg-warning bg-opacity-25 text-warning border border-warning">
+                                            <i class="fa-solid fa-wrench me-1"></i> @item.Status
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger bg-opacity-25 text-danger border border-danger">
+                                            <i class="fa-solid fa-triangle-exclamation me-1"></i> @item.Status
+                                        </span>
+                                    }
+                                </td>
+                                <td>
+                                    @(item.LastMaintenance.HasValue ? item.LastMaintenance.Value.ToString("dd/MM/yyyy") : "Chưa có dữ liệu")
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <!-- Update status form -->
+                                        <form method="post" action="/Equipment/UpdateStatus" class="d-inline">
+                                            <input type="hidden" name="id" value="@item.Id" />
+                                            @if (item.Status.Contains("bảo trì"))
+                                            {
+                                                <input type="hidden" name="status" value="Hoạt động tốt" />
+                                                <button type="submit" class="btn btn-sm btn-outline-success" title="Đánh dấu đã sửa xong">
+                                                    <i class="fa-solid fa-check"></i> Xong
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <input type="hidden" name="status" value="Đang bảo trì định kỳ" />
+                                                <button type="submit" class="btn btn-sm btn-outline-warning" title="Báo bảo dưỡng">
+                                                    <i class="fa-solid fa-wrench"></i> Bảo trì
+                                                </button>
+                                            }
+                                        </form>
+
+                                        <!-- Delete form -->
+                                        <form method="post" action="/Equipment/Delete" onsubmit="return confirm('Bạn có chắc muốn xóa thiết bị này?');" class="d-inline">
+                                            <input type="hidden" name="id" value="@item.Id" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Xóa thiết bị">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center py-4 text-white-50">
+                                Chưa có thiết bị nào trong hệ thống. Nhấn "Thêm Thiết Bị Mới" để bắt đầu.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Thêm Thiết Bị Mới -->
+<div class="modal fade" id="addEquipmentModal" tabindex="-1" aria-labelledby="addEquipmentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark text-white border border-secondary">
+            <div class="modal-header border-secondary">
+                <h5 class="modal-title fw-bold" id="addEquipmentModalLabel">
+                    <i class="fa-solid fa-plus text-warning me-2"></i> Thêm Thiết Bị Mới
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="post" action="/Equipment/Create">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label text-white-50">Tên thiết bị / Máy móc</label>
+                        <input type="text" name="Name" class="form-control bg-secondary text-white border-0" placeholder="VD: Máy Squat PT AI Vision" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-white-50">Phân loại máy</label>
+                        <select name="Category" class="form-select bg-secondary text-white border-0" required>
+                            <option value="Kháng lực AI">Kháng lực AI</option>
+                            <option value="Kháng lực biến thiên">Kháng lực biến thiên</option>
+                            <option value="Cardio">Cardio</option>
+                            <option value="Free Weights">Free Weights (Tạ tự do)</option>
+                            <option value="Thiết bị đo lường">Thiết bị đo lường / InBody</option>
+                            <option value="Dụng cụ tập đa năng">Dụng cụ tập đa năng</option>
+                        </select>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label text-white-50">Số lượng</label>
+                            <input type="number" name="Quantity" class="form-control bg-secondary text-white border-0" value="1" min="1" required />
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label text-white-50">Tình trạng</label>
+                            <select name="Status" class="form-select bg-secondary text-white border-0">
+                                <option value="Hoạt động tốt">Hoạt động tốt</option>
+                                <option value="Đang bảo trì định kỳ">Đang bảo trì định kỳ</option>
+                                <option value="Cần sửa chữa">Cần sửa chữa</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-white-50">Khu vực / Cơ sở lắp đặt</label>
+                        <input type="text" name="Location" class="form-control bg-secondary text-white border-0" placeholder="VD: Khu AI Vision Zone – Cơ sở 1" />
+                    </div>
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-warning fw-bold text-dark">Lưu thiết bị</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

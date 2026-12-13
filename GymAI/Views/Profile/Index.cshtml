@@ -1,0 +1,314 @@
+@model GymAI.Models.Member
+
+@{
+    ViewData["Title"] = "Hồ Sơ Cá Nhân – 5TL Gym";
+    int pendingCount = (int)(ViewBag.PendingCertCount ?? 0);
+}
+
+<div class="container py-4">
+
+    <!-- Top Header -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div>
+            <h2 class="text-white fw-bold mb-1 d-flex align-items-center gap-2">
+                <i class="fa-solid fa-id-card text-info"></i>
+                Hồ Sơ Hội Viên 5TL Gym
+            </h2>
+            <p class="text-white-50 mb-0">Theo dõi thông tin cá nhân, chỉ số InBody AI, giáo án đào tạo và chứng nhận đã đạt</p>
+        </div>
+
+        <button type="button" class="btn btn-outline-info rounded-3 px-3 py-2 shadow" data-bs-toggle="modal" data-bs-target="#editProfileModal">
+            <i class="fa-solid fa-pen-to-square me-1"></i> Chỉnh Sửa Thông Tin
+        </button>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show rounded-3 shadow mb-4" role="alert">
+            <i class="fa-solid fa-circle-check me-2"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- 1. Row: Personal Info & AI Health Card -->
+    <div class="row g-4 mb-4">
+        
+        <!-- Info Card -->
+        <div class="col-lg-6">
+            <div class="card bg-dark text-white border border-secondary border-opacity-25 rounded-4 p-4 shadow h-100">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <div class="avatar-circle-lg bg-info bg-opacity-20 text-info fw-black fs-2">
+                        @Model.FullName.Substring(0, 1)
+                    </div>
+                    <div>
+                        <h4 class="fw-bold mb-0 text-white">@Model.FullName</h4>
+                        <span class="badge bg-warning bg-opacity-20 text-warning border border-warning mt-1">
+                            @(Model.Package?.Name ?? "Gói Smart AI VIP")
+                        </span>
+                    </div>
+                </div>
+
+                <div class="row g-3 fs-6">
+                    <div class="col-sm-6">
+                        <small class="text-white-50 d-block">Số điện thoại</small>
+                        <strong class="text-white">@Model.Phone</strong>
+                    </div>
+                    <div class="col-sm-6">
+                        <small class="text-white-50 d-block">Email</small>
+                        <strong class="text-white">@(Model.Email ?? "Chưa cập nhật")</strong>
+                    </div>
+                    <div class="col-sm-6">
+                        <small class="text-white-50 d-block">Ngày tháng năm sinh</small>
+                        <strong class="text-white">@(Model.BirthDate.HasValue ? Model.BirthDate.Value.ToString("dd/MM/yyyy") : "Chưa cập nhật")</strong>
+                    </div>
+                    <div class="col-sm-6">
+                        <small class="text-white-50 d-block">HLV PT Phụ trách</small>
+                        <strong class="text-info">@(Model.Trainer?.FullName ?? "Chưa gán PT")</strong>
+                    </div>
+                    <div class="col-sm-6">
+                        <small class="text-white-50 d-block">Hạn gói tập</small>
+                        <strong class="text-success">@Model.ExpiredDate.ToString("dd/MM/yyyy")</strong>
+                    </div>
+                    <div class="col-sm-6">
+                        <small class="text-white-50 d-block">Trạng thái gói</small>
+                        <span class="badge bg-success">Đang kích hoạt</span>
+                    </div>
+                </div>
+
+                <!-- Sơ đồ đào tạo của PT -->
+                <div class="mt-4 pt-3 border-top border-secondary border-opacity-25">
+                    <small class="text-uppercase text-info fw-bold d-block mb-1" style="font-size:11px;">
+                        <i class="fa-solid fa-route me-1"></i> Sơ Đồ Đào Tạo & Lộ Trình Từ HLV PT:
+                    </small>
+                    <div class="p-3 rounded-3 fst-italic text-white-50" style="background: rgba(255,255,255,0.03); font-size:13.5px;">
+                        @(string.IsNullOrWhiteSpace(Model.TrainingPlan) ? "HLV PT đang thiết kế lộ trình thể hình cá nhân hóa cho bạn." : Model.TrainingPlan)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Health & BMI Card -->
+        <div class="col-lg-6">
+            <div class="card bg-dark text-white border border-secondary border-opacity-25 rounded-4 p-4 shadow h-100">
+                <div class="d-flex align-items-center justify-content-between mb-4">
+                    <h5 class="fw-bold mb-0 text-white">
+                        <i class="fa-solid fa-microchip text-info me-2"></i>
+                        Chỉ Số Thể Hình AI Vision
+                    </h5>
+                    <span class="badge bg-info bg-opacity-20 text-info">Cập nhật tự động</span>
+                </div>
+
+                <div class="row text-center g-3 mb-4">
+                    <div class="col-4">
+                        <div class="p-3 rounded-3 border border-secondary border-opacity-25" style="background: rgba(255,255,255,0.02);">
+                            <small class="text-white-50 d-block">Chiều cao</small>
+                            <h3 class="fw-bold text-white mb-0 mt-1">@Model.Height <small style="font-size:12px;">cm</small></h3>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-3 rounded-3 border border-secondary border-opacity-25" style="background: rgba(255,255,255,0.02);">
+                            <small class="text-white-50 d-block">Cân nặng</small>
+                            <h3 class="fw-bold text-white mb-0 mt-1">@Model.Weight <small style="font-size:12px;">kg</small></h3>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-3 rounded-3 border border-warning border-opacity-30" style="background: rgba(245, 158, 11, 0.08);">
+                            <small class="text-warning d-block fw-bold">BMI AI</small>
+                            <h3 class="fw-bold text-warning mb-0 mt-1">@Model.CalculatedBMI</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-3 rounded-3 mb-3 border border-secondary border-opacity-25" style="background: rgba(255,255,255,0.03);">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="text-white-50">Đánh giá thể trạng:</span>
+                        <span class="badge bg-warning text-dark fw-bold fs-6">@Model.BMICategory</span>
+                    </div>
+                    <small class="text-white-50 d-block mt-2" style="font-size:12px;">
+                        💡 <em>Khuyến nghị AI:</em> Duy trì chế độ luyện tập 35 phút/buổi kết hợp đo quét InBody 3D để theo dõi tỷ lệ tăng cơ giảm mỡ chuẩn xác.
+                    </small>
+                </div>
+
+                <!-- Shortcuts -->
+                <div class="d-flex gap-2 mt-auto pt-2">
+                    <a href="/Workout" class="btn btn-outline-light flex-grow-1">
+                        <i class="fa-solid fa-dumbbell me-1"></i> Thư viện bài tập
+                    </a>
+                    <a href="/Chatbot" class="btn btn-info text-dark fw-bold flex-grow-1">
+                        <i class="fa-solid fa-robot me-1"></i> Hỏi AI Coach
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 2. Row: Certificates & InBody & Check-Ins -->
+    <div class="row g-4">
+        
+        <!-- Certificates (Chỉ hiển thị khi Admin đã duyệt) -->
+        <div class="col-lg-6" id="certificates">
+            <div class="card bg-dark text-white border border-secondary border-opacity-25 rounded-4 p-4 shadow h-100">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h5 class="fw-bold mb-0 text-white">
+                        <i class="fa-solid fa-award text-warning me-2"></i>
+                        Chứng Nhận Đào Tạo (Đã Duyệt)
+                    </h5>
+                    <span class="badge bg-warning bg-opacity-20 text-warning">Chứng nhận AI</span>
+                </div>
+
+                @if (pendingCount > 0)
+                {
+                    <div class="alert alert-info bg-opacity-10 border border-info border-opacity-25 rounded-3 p-2 mb-3 small d-flex align-items-center gap-2">
+                        <i class="fa-solid fa-clock-rotate-left text-info"></i>
+                        <span>Bạn có <strong>@pendingCount chứng nhận</strong> đang được Quản trị viên (Admin) xem xét phê duyệt.</span>
+                    </div>
+                }
+
+                @if (ViewBag.Certificates != null && ((IEnumerable<GymAI.Models.Certificate>)ViewBag.Certificates).Any())
+                {
+                    <div class="d-flex flex-column gap-3">
+                        @foreach (var cert in (IEnumerable<GymAI.Models.Certificate>)ViewBag.Certificates)
+                        {
+                            <div class="p-3 rounded-3 border border-warning border-opacity-30 d-flex align-items-center justify-content-between" style="background: rgba(245, 158, 11, 0.05);">
+                                <div>
+                                    <div class="d-flex align-items-center gap-2 mb-1">
+                                        <i class="fa-solid fa-certificate text-warning fs-4"></i>
+                                        <div>
+                                            <strong class="text-white d-block">@(cert.Result ?? "Chứng Nhận Hoàn Thành Khóa Tập AI")</strong>
+                                            <small class="text-white-50">Mã: @cert.CertificateCode · Cấp ngày: @cert.IssueDate.ToString("dd/MM/yyyy")</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <a href="/Certificate/Details/@cert.Id" class="btn btn-sm btn-warning text-dark fw-bold px-3">
+                                    <i class="fa-solid fa-eye me-1"></i> Xem bằng
+                                </a>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center py-4 text-white-50">
+                        <i class="fa-solid fa-award text-secondary fs-1 mb-2"></i>
+                        <p class="mb-0">Chưa có chứng nhận nào được phê duyệt.</p>
+                        <small>Sau khi hoàn thành khóa tập và Admin duyệt, chứng nhận có mã QR xác thực sẽ hiển thị tại đây.</small>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Check-In History by Branch -->
+        <div class="col-lg-6">
+            <div class="card bg-dark text-white border border-secondary border-opacity-25 rounded-4 p-4 shadow h-100">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <h5 class="fw-bold mb-0 text-white">
+                        <i class="fa-solid fa-qrcode text-success me-2"></i>
+                        Lịch Sử Check-In Theo Cơ Sở
+                    </h5>
+                    <a href="/CheckIn" class="btn btn-sm btn-outline-success">Check-in ngay</a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover align-middle mb-0" style="font-size:13px;">
+                        <thead class="text-white-50">
+                            <tr>
+                                <th>Thời gian</th>
+                                <th>Địa điểm cơ sở</th>
+                                <th>Trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (ViewBag.CheckIns != null && ((IEnumerable<GymAI.Models.CheckIn>)ViewBag.CheckIns).Any())
+                            {
+                                foreach (var check in (IEnumerable<GymAI.Models.CheckIn>)ViewBag.CheckIns)
+                                {
+                                    <tr>
+                                        <td>@check.CheckInTime.ToString("dd/MM/yyyy HH:mm")</td>
+                                        <td>
+                                            <i class="fa-solid fa-location-dot text-danger me-1"></i>
+                                            @(check.Location ?? "Cơ sở 1: 5TL Tower Q1")
+                                        </td>
+                                        <td><span class="badge bg-success">Hợp lệ</span></td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="3" class="text-center py-3 text-white-50">
+                                        Chưa có lượt check-in nào. Nhấn "Check-in ngay" khi bạn đến phòng tập.
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Modal Chỉnh Sửa & Lưu Thông Tin Hồ Sơ -->
+<div class="modal fade" id="editProfileModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark text-white border border-secondary">
+            <div class="modal-header border-secondary">
+                <h5 class="modal-title fw-bold">
+                    <i class="fa-solid fa-pen-to-square text-info me-2"></i> Chỉnh Sửa Hồ Sơ Cá Nhân
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="post" action="/Profile/UpdateProfile">
+                @Html.AntiForgeryToken()
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label text-white-50">Họ và tên</label>
+                        <input type="text" name="fullName" class="form-control bg-secondary text-white border-0" value="@Model.FullName" required />
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label text-white-50">Số điện thoại</label>
+                            <input type="text" name="phone" class="form-control bg-secondary text-white border-0" value="@Model.Phone" required />
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label text-white-50">Ngày sinh</label>
+                            <input type="date" name="birthDate" class="form-control bg-secondary text-white border-0" value="@(Model.BirthDate.HasValue ? Model.BirthDate.Value.ToString("yyyy-MM-dd") : "")" />
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-white-50">Email</label>
+                        <input type="email" name="email" class="form-control bg-secondary text-white border-0" value="@Model.Email" />
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label text-white-50">Chiều cao (cm)</label>
+                            <input type="number" step="0.5" name="height" class="form-control bg-secondary text-white border-0" value="@Model.Height" required />
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label text-white-50">Cân nặng (kg)</label>
+                            <input type="number" step="0.5" name="weight" class="form-control bg-secondary text-white border-0" value="@Model.Weight" required />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-info fw-bold text-dark">Lưu thay đổi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .avatar-circle-lg {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>

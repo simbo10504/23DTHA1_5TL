@@ -1,0 +1,132 @@
+@model IEnumerable<GymAI.Models.Member>
+
+@{
+    ViewData["Title"] = "Quản Lý Hội Viên – 5TL Gym";
+}
+
+<div class="container-fluid py-4">
+
+    <!-- Header & Action -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div>
+            <h2 class="text-white fw-bold mb-1 d-flex align-items-center gap-2">
+                <i class="fa-solid fa-users text-primary"></i>
+                Danh Sách Quản Lý Hội Viên
+            </h2>
+            <p class="text-white-50 mb-0">Theo dõi thông tin, chỉ số thể hình và gói tập của tất cả hội viên 5TL Gym</p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary fw-bold px-3 py-2 rounded-3 shadow">
+            <i class="fa-solid fa-user-plus me-1"></i> Tạo Hội Viên Mới
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show rounded-3 shadow mb-4" role="alert">
+            <i class="fa-solid fa-circle-check me-2"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="card bg-dark border border-secondary border-opacity-25 rounded-4 p-4 shadow">
+        <div class="table-responsive">
+            <table class="table table-dark table-hover align-middle mb-0">
+                <thead class="text-white-50">
+                    <tr>
+                        <th>Hội viên</th>
+                        <th>Liên hệ</th>
+                        <th>Gói tập</th>
+                        <th>HLV PT Phụ trách</th>
+                        <th>Chỉ số BMI AI</th>
+                        <th>Hạn gói tập</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <div class="avatar-circle-sm bg-primary bg-opacity-25 text-primary fw-bold">
+                                            @item.FullName.Substring(0, 1)
+                                        </div>
+                                        <div>
+                                            <strong class="text-white d-block">@item.FullName</strong>
+                                            <small class="text-white-50">Mã HV: #MEM-@item.Id.ToString("D4")</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div><i class="fa-solid fa-phone text-success me-1"></i> @item.Phone</div>
+                                    <small class="text-white-50"><i class="fa-solid fa-envelope me-1"></i> @item.Email</small>
+                                </td>
+                                <td>
+                                    <span class="badge bg-info bg-opacity-20 text-info border border-info">
+                                        @(item.Package?.Name ?? "Smart AI VIP")
+                                    </span>
+                                </td>
+                                <td>
+                                    @if (item.Trainer != null)
+                                    {
+                                        <span class="text-white"><i class="fa-solid fa-user-tie text-info me-1"></i> @item.Trainer.FullName</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-white-50">Chưa gán PT</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div>
+                                        <strong class="text-warning">@item.CalculatedBMI</strong>
+                                        <small class="d-block text-white-50" style="font-size:11px;">@item.BMICategory</small>
+                                    </div>
+                                </td>
+                                <td>
+                                    <small class="text-white-50 d-block">Từ: @item.RegisterDate.ToString("dd/MM/yyyy")</small>
+                                    <small class="text-info d-block fw-bold">Đến: @item.ExpiredDate.ToString("dd/MM/yyyy")</small>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info" title="Sửa thông tin">
+                                            <i class="fa-solid fa-pen-to-square"></i>
+                                        </a>
+                                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Bạn có chắc muốn xóa hội viên @item.FullName?');" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Xóa hội viên">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center py-4 text-white-50">
+                                Chưa có hội viên nào trong danh sách.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .avatar-circle-sm {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+    }
+</style>

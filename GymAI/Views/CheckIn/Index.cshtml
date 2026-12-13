@@ -1,0 +1,184 @@
+@{
+    ViewData["Title"] = "Check-In Điểm Tập Luyện – 5TL Gym";
+    var role = (string)(Context.Session.GetString("Role") ?? "Member");
+    var member = ViewBag.CurrentMember as GymAI.Models.Member;
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <!-- Card Check-In -->
+            <div class="card bg-dark text-white border border-secondary border-opacity-25 rounded-4 shadow-lg p-4 mb-4">
+                
+                <div class="d-flex align-items-center justify-content-between pb-3 mb-4 border-bottom border-secondary border-opacity-25">
+                    <div>
+                        <h3 class="fw-bold mb-1 d-flex align-items-center gap-2">
+                            <i class="fa-solid fa-qrcode text-info"></i>
+                            Check-In Phòng Tập Theo Cơ Sở
+                        </h3>
+                        <p class="text-white-50 mb-0">Quét mã QR hoặc chọn địa điểm cơ sở để điểm danh vào phòng tập</p>
+                    </div>
+                    <span class="badge bg-success bg-opacity-25 text-success border border-success px-3 py-2">
+                        <i class="fa-solid fa-signal me-1"></i> Hệ Thống Online
+                    </span>
+                </div>
+
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show rounded-3 shadow mb-4" role="alert">
+                        <i class="fa-solid fa-circle-check me-2"></i> @TempData["Success"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                <form method="post" asp-action="Index">
+                    @Html.AntiForgeryToken()
+
+                    @if (role != "Member")
+                    {
+                        <!-- Admin / PT mode: Select member -->
+                        <div class="mb-4">
+                            <label class="form-label text-white-50">Chọn hội viên check-in:</label>
+                            <select name="memberId" class="form-select bg-secondary text-white border-0" required>
+                                <option value="">-- Chọn hội viên --</option>
+                                @if (ViewBag.Members != null)
+                                {
+                                    foreach (var m in (IEnumerable<GymAI.Models.Member>)ViewBag.Members)
+                                    {
+                                        <option value="@m.Id">@m.FullName (@m.Phone)</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    }
+                    else if (member != null)
+                    {
+                        <div class="p-3 rounded-3 mb-4 border border-secondary border-opacity-25 d-flex align-items-center justify-content-between" style="background: rgba(255,255,255,0.03);">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="avatar-sm rounded-circle bg-info bg-opacity-20 text-info fw-bold d-flex align-items-center justify-content-center" style="width:40px;height:40px;">
+                                    @member.FullName.Substring(0,1)
+                                </div>
+                                <div>
+                                    <strong class="text-white d-block">@member.FullName</strong>
+                                    <small class="text-white-50">Gói tập: @(member.Package?.Name ?? "Smart AI VIP") · Hạn: @member.ExpiredDate.ToString("dd/MM/yyyy")</small>
+                                </div>
+                            </div>
+                            <span class="badge bg-success">Hợp lệ</span>
+                        </div>
+                    }
+
+                    <!-- LỰA CHỌN ĐỊA ĐIỂM CƠ SỞ -->
+                    <label class="form-label text-white-50 mb-3 fw-semibold">
+                        <i class="fa-solid fa-location-dot text-danger me-1"></i> Chọn chi nhánh cơ sở bạn đang có mặt:
+                    </label>
+
+                    <div class="row g-3 mb-4">
+                        <!-- Cơ sở 1 -->
+                        <div class="col-md-4">
+                            <label class="branch-radio-card w-100 p-3 rounded-3 border border-secondary border-opacity-25 d-block text-center cursor-pointer">
+                                <input type="radio" name="location" value="Cơ sở 1: 5TL Tower, Quận 1, TP. HCM" checked class="form-check-input d-none" />
+                                <div class="branch-icon mb-2 text-info fs-3">
+                                    <i class="fa-solid fa-building"></i>
+                                </div>
+                                <strong class="text-white d-block" style="font-size:14px;">Cơ Sở 1 (Trụ Sở)</strong>
+                                <small class="text-white-50 d-block" style="font-size:11px;">123 Thể Thao, Q.1, HCM</small>
+                            </label>
+                        </div>
+
+                        <!-- Cơ sở 2 -->
+                        <div class="col-md-4">
+                            <label class="branch-radio-card w-100 p-3 rounded-3 border border-secondary border-opacity-25 d-block text-center cursor-pointer">
+                                <input type="radio" name="location" value="Cơ sở 2: Tầng 3 Crescent Mall, Quận 7, TP. HCM" class="form-check-input d-none" />
+                                <div class="branch-icon mb-2 text-warning fs-3">
+                                    <i class="fa-solid fa-shop"></i>
+                                </div>
+                                <strong class="text-white d-block" style="font-size:14px;">Cơ Sở 2 (Q.7)</strong>
+                                <small class="text-white-50 d-block" style="font-size:11px;">Crescent Mall, Q.7, HCM</small>
+                            </label>
+                        </div>
+
+                        <!-- Cơ sở 3 -->
+                        <div class="col-md-4">
+                            <label class="branch-radio-card w-100 p-3 rounded-3 border border-secondary border-opacity-25 d-block text-center cursor-pointer">
+                                <input type="radio" name="location" value="Cơ sở 3: 88 Xuân Diệu, Tây Hồ, Hà Nội" class="form-check-input d-none" />
+                                <div class="branch-icon mb-2 text-success fs-3">
+                                    <i class="fa-solid fa-dumbbell"></i>
+                                </div>
+                                <strong class="text-white d-block" style="font-size:14px;">Cơ Sở 3 (Hà Nội)</strong>
+                                <small class="text-white-50 d-block" style="font-size:11px;">88 Xuân Diệu, Tây Hồ, HN</small>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="text-center pt-2">
+                        <button type="submit" class="btn btn-info text-dark fw-bold btn-lg px-5 py-3 rounded-3 shadow">
+                            <i class="fa-solid fa-qrcode me-2"></i> Xác Nhận Check-In Ngay
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+            <!-- Recent Check-In List -->
+            @if (ViewBag.RecentCheckIns != null)
+            {
+                <div class="card bg-dark text-white border border-secondary border-opacity-25 rounded-4 p-4 shadow">
+                    <h5 class="fw-bold mb-3 d-flex align-items-center justify-content-between">
+                        <span><i class="fa-solid fa-clock-rotate-left text-success me-2"></i> Lịch Sử Check-In Gần Nhất</span>
+                        <a href="/CheckIn/History" class="btn btn-sm btn-outline-light">Xem toàn bộ</a>
+                    </h5>
+
+                    <div class="table-responsive">
+                        <table class="table table-dark table-hover align-middle mb-0" style="font-size:13.5px;">
+                            <thead class="text-white-50">
+                                <tr>
+                                    <th>Hội viên</th>
+                                    <th>Thời gian</th>
+                                    <th>Địa điểm cơ sở</th>
+                                    <th>Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var c in (IEnumerable<GymAI.Models.CheckIn>)ViewBag.RecentCheckIns)
+                                {
+                                    <tr>
+                                        <td><strong>@c.MemberName</strong></td>
+                                        <td>@c.CheckInTime.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                                        <td>
+                                            <i class="fa-solid fa-location-dot text-danger me-1"></i>
+                                            @(c.Location ?? "Cơ sở 1: 5TL Tower Q1")
+                                        </td>
+                                        <td><span class="badge bg-success">Thành công</span></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .branch-radio-card {
+        cursor: pointer;
+        background: rgba(255, 255, 255, 0.03);
+        transition: all 0.2s ease;
+    }
+    .branch-radio-card:hover {
+        background: rgba(0, 242, 254, 0.08);
+        border-color: rgba(0, 242, 254, 0.4) !important;
+    }
+    input[type="radio"]:checked + .branch-icon {
+        transform: scale(1.15);
+    }
+    .branch-radio-card:has(input[type="radio"]:checked) {
+        background: rgba(0, 242, 254, 0.12) !important;
+        border-color: #ff7a1a !important;
+        box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+    }
+</style>

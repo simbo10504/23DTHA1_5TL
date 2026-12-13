@@ -1,0 +1,298 @@
+@{
+    ViewData["Title"] = "Dashboard Quản Trị";
+}
+
+<div class="dashboard-wrapper">
+    <div class="container-fluid px-4">
+
+        <!-- ── Header ── -->
+        <div class="dashboard-header">
+            <div class="row align-items-center">
+                <div class="col">
+                    <div class="dashboard-greeting">
+                        <i class="fa-solid fa-chart-line me-2" style="color:var(--blue-400);"></i>
+                        Dashboard Quản Trị
+                    </div>
+                    <div class="dashboard-date">
+                        <i class="fa-solid fa-calendar-days me-1"></i>
+                        @DateTime.Now.ToString("dddd, dd/MM/yyyy", new System.Globalization.CultureInfo("vi-VN"))
+                    </div>
+                </div>
+                <div class="col-auto d-flex gap-2">
+                    <a href="/ManualCheckIn" class="btn btn-sm btn-gym-primary">
+                        <i class="fa-solid fa-clipboard-check me-1"></i> Check-In thủ công
+                    </a>
+                    <a href="/Member" class="btn btn-sm" style="background:var(--blue-50);color:var(--blue-600);font-weight:700;border-radius:8px;padding:8px 16px;">
+                        <i class="fa-solid fa-user-plus me-1"></i> Thêm hội viên
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Stat Cards ── -->
+        <div class="row g-3 mb-4">
+
+            <div class="col-xl-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <span class="stat-trend up">
+                            <i class="fa-solid fa-arrow-up"></i> +5%
+                        </span>
+                    </div>
+                    <div class="stat-num">@ViewBag.TotalMembers</div>
+                    <div class="stat-label">Tổng hội viên</div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-money-bill-wave"></i>
+                        </div>
+                        <span class="stat-trend up">
+                            <i class="fa-solid fa-arrow-up"></i> +12%
+                        </span>
+                    </div>
+                    <div class="stat-num" style="font-size:22px;">
+                        @String.Format("{0:N0}", ViewBag.TotalRevenue) ₫
+                    </div>
+                    <div class="stat-label">Doanh thu tháng này</div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon orange">
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                        </div>
+                        <span class="stat-trend up">
+                            <i class="fa-solid fa-arrow-up"></i> +8%
+                        </span>
+                    </div>
+                    <div class="stat-num">@ViewBag.TodayCheckIn</div>
+                    <div class="stat-label">Check-in hôm nay</div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon red">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <span class="stat-trend up">
+                            <i class="fa-solid fa-arrow-up"></i> +2
+                        </span>
+                    </div>
+                    <div class="stat-num">@ViewBag.TotalTrainers</div>
+                    <div class="stat-label">Huấn luyện viên PT</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ── Charts + Tables ── -->
+        <div class="row g-3 mb-4">
+
+            <!-- Top Members -->
+            <div class="col-xl-5 col-lg-6">
+                <div class="dash-panel">
+                    <div class="dash-panel-header">
+                        <span class="dash-panel-title">
+                            <i class="fa-solid fa-trophy me-2" style="color:#f59e0b;"></i>
+                            Top hội viên chăm chỉ
+                        </span>
+                        <a href="/Member" style="font-size:13px;color:var(--blue-400);font-weight:600;">
+                            Xem tất cả →
+                        </a>
+                    </div>
+                    <div class="dash-panel-body" style="padding:0;">
+                        <table class="dash-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Hội viên</th>
+                                    <th>Số lần Check-In</th>
+                                    <th>Tiến độ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (ViewBag.TopMembers != null)
+                                {
+                                    int rank = 1;
+                                    string[] medals = { "🥇", "🥈", "🥉", "4", "5" };
+                                    int maxCheckin = 0;
+                                    foreach (var item in ViewBag.TopMembers)
+                                    {
+                                        if (rank == 1) maxCheckin = item.Total;
+                                        break;
+                                    }
+                                    foreach (var item in ViewBag.TopMembers)
+                                    {
+                                        int pct = maxCheckin > 0 ? (int)((double)item.Total / maxCheckin * 100) : 0;
+                                        <tr>
+                                            <td><span style="font-size:16px;">@(rank <= 3 ? medals[rank-1] : rank.ToString())</span></td>
+                                            <td>
+                                                <div style="display:flex;align-items:center;gap:10px;">
+                                                    <div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--blue-400),var(--accent));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:13px;flex-shrink:0;">
+                                                        @(item.Name?.Length > 0 ? item.Name[0].ToString().ToUpper() : "?")
+                                                    </div>
+                                                    <span style="font-weight:600;">@item.Name</span>
+                                                </div>
+                                            </td>
+                                            <td><strong>@item.Total</strong> lần</td>
+                                            <td>
+                                                <div style="width:80px;height:6px;background:var(--gray-200);border-radius:3px;overflow:hidden;">
+                                                    <div style="height:100%;width:@(pct)%;background:linear-gradient(90deg,var(--blue-400),var(--accent));border-radius:3px;"></div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        rank++;
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="4" style="text-align:center;color:var(--gray-400);padding:30px;">
+                                            <i class="fa-solid fa-inbox fa-2x mb-2"></i><br/>Chưa có dữ liệu
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Assessment Chart -->
+            <div class="col-xl-4 col-lg-6">
+                <div class="dash-panel h-100">
+                    <div class="dash-panel-header">
+                        <span class="dash-panel-title">
+                            <i class="fa-solid fa-chart-pie me-2" style="color:var(--blue-400);"></i>
+                            Xếp loại học viên
+                        </span>
+                    </div>
+                    <div class="dash-panel-body d-flex flex-column align-items-center">
+                        <canvas id="assessmentChart" style="max-height:240px;"></canvas>
+
+                        <!-- Legend -->
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;width:100%;">
+                            @{
+                                var legendItems = new[]
+                                {
+                                    new { Label = "Xuất sắc", Color = "#3b82f6" },
+                                    new { Label = "Tốt",      Color = "#10b981" },
+                                    new { Label = "Khá",      Color = "#f59e0b" },
+                                    new { Label = "TB",       Color = "#6b7280" }
+                                };
+                            }
+                            @foreach (var li in legendItems)
+                            {
+                                <div style="display:flex;align-items:center;gap:7px;font-size:13px;color:var(--gray-600);">
+                                    <div style="width:10px;height:10px;border-radius:50%;background:@li.Color;flex-shrink:0;"></div>
+                                    @li.Label
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="col-xl-3 col-12">
+                <div class="dash-panel h-100">
+                    <div class="dash-panel-header">
+                        <span class="dash-panel-title">
+                            <i class="fa-solid fa-bolt me-2" style="color:#f59e0b;"></i>
+                            Thao tác nhanh
+                        </span>
+                    </div>
+                    <div class="dash-panel-body d-flex flex-column gap-2">
+                        @{
+                            var quickActions = new[]
+                            {
+                                new { Href = "/Member",       Icon = "fa-users",          Label = "Quản lý hội viên",     Color = "#3b82f6" },
+                                new { Href = "/Trainers",     Icon = "fa-user-tie",        Label = "Quản lý PT",           Color = "#10b981" },
+                                new { Href = "/Payment",      Icon = "fa-money-bill-wave", Label = "Thanh toán",           Color = "#f59e0b" },
+                                new { Href = "/Invoice",      Icon = "fa-file-invoice",    Label = "Xem hóa đơn",          Color = "#8b5cf6" },
+                                new { Href = "/Assessment",   Icon = "fa-heart-pulse",     Label = "Đánh giá InBody",      Color = "#ef4444" },
+                                new { Href = "/Workout",      Icon = "fa-dumbbell",        Label = "Thư viện bài tập",     Color = "#0ea5e9" },
+                                new { Href = "/Promotion",    Icon = "fa-gift",            Label = "Khuyến mãi",           Color = "#ec4899" },
+                                new { Href = "/Certificate",  Icon = "fa-award",           Label = "Chứng nhận",           Color = "#14b8a6" },
+                                new { Href = "/Chatbot",      Icon = "fa-robot",           Label = "AI Chatbot",           Color = "#6366f1" },
+                            };
+                        }
+                        @foreach (var a in quickActions)
+                        {
+                            <a href="@a.Href" style="display:flex;align-items:center;gap:12px;padding:11px 14px;background:var(--gray-100);border-radius:var(--radius-sm);color:var(--gray-800);font-size:13.5px;font-weight:600;transition:var(--transition);text-decoration:none;"
+                               onmouseover="this.style.background='var(--blue-50)';this.style.color='var(--blue-600)'"
+                               onmouseout="this.style.background='var(--gray-100)';this.style.color='var(--gray-800)'">
+                                <i class="fa-solid @a.Icon" style="color:@a.Color;font-size:15px;width:20px;text-align:center;"></i>
+                                @a.Label
+                                <i class="fa-solid fa-chevron-right ms-auto" style="font-size:10px;color:var(--gray-400);"></i>
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Assessment pie chart
+    const ctx = document.getElementById('assessmentChart');
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Xuất sắc', 'Tốt', 'Khá', 'Trung bình'],
+            datasets: [{
+                data: [@ViewBag.Excellent, @ViewBag.Good, @ViewBag.Fair, @ViewBag.Average],
+                backgroundColor: ['#3b82f6', '#10b981', '#f59e0b', '#6b7280'],
+                borderWidth: 0,
+                hoverOffset: 6
+            }]
+        },
+        options: {
+            cutout: '68%',
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: '#0d1f3c',
+                    titleColor: '#fff',
+                    bodyColor: 'rgba(255,255,255,0.75)',
+                    borderColor: 'rgba(255,255,255,0.10)',
+                    borderWidth: 1,
+                    padding: 12,
+                    cornerRadius: 10
+                }
+            }
+        }
+    });
+
+    // Animate stat numbers
+    document.querySelectorAll('.stat-num').forEach(el => {
+        const text = el.textContent.trim();
+        const num = parseFloat(text.replace(/[^\d.]/g, ''));
+        if (!isNaN(num) && num > 0 && num < 100000) {
+            let current = 0;
+            const step = num / 40;
+            const timer = setInterval(() => {
+                current = Math.min(current + step, num);
+                el.textContent = text.replace(/[\d,.]+/, Math.floor(current).toLocaleString('vi-VN'));
+                if (current >= num) clearInterval(timer);
+            }, 30);
+        }
+    });
+</script>
+}
